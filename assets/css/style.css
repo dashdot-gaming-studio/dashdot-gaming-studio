@@ -966,3 +966,33 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 18px 56px; }
 @media (min-width: 640px) {
   .related-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Fix full-width embedded player on static SEO game pages */
+.playgama-player-card {
+  background: #0b0b10;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  width: 100%;
+}
+.playgama-embed-wrap {
+  position: relative;
+  width: 100%;
+  height: min(74vh, 580px);
+  height: min(74dvh, 580px);
+  min-height: 380px;
+  background: #000;
+}
+.playgama-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.detail-embed-wrap {
+  width: 100% !important;
+  height: min(72vh, 560px) !important;
+  height: min(72dvh, 560px) !important;
+  min-height: 380px;
+}

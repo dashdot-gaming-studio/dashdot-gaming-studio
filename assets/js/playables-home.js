@@ -14,7 +14,7 @@
 
   row.innerHTML = catalog.slice(0, 10).map((g, i) => `
     <article class="playable-item">
-      <a class="playable-card-link" href="games.html?game=${encodeURIComponent(g.id)}">
+      <a class="playable-card-link" href="games/${encodeURIComponent(g.id)}.html">
         <div class="playable-card ${colors[i % colors.length]}">
           <div class="playable-thumb">${playableThumb(g)}</div>
           <span class="playable-btn">Play</span>
