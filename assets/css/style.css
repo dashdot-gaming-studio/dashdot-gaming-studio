@@ -616,3 +616,236 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 18px 56px; }
   .header-inner { padding: 14px 24px; }
   .app-store-list { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ===== Playgama-inspired Blog & Legal Pages ===== */
+.pg-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 18px 64px;
+}
+.pg-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 14px;
+}
+.pg-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 7px 16px;
+  border-radius: 999px;
+  letter-spacing: -0.02em;
+}
+.pg-logo-sub {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+.pg-subnav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+  margin-bottom: 26px;
+}
+.pg-subnav::-webkit-scrollbar { display: none; }
+.pg-subnav a {
+  flex-shrink: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color .2s;
+}
+.pg-subnav a:hover,
+.pg-subnav a.active {
+  color: #ffffff;
+}
+
+.pg-article-head {
+  padding: 8px 0 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.pg-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.pg-title {
+  font-family: var(--font-brand);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+.pg-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pg-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #17171c;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.78rem;
+  color: #d0d0dc;
+}
+.pg-byline {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pg-glance {
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.pg-glance-title {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.pg-glance li {
+  margin-bottom: 4px;
+}
+.pg-glance a {
+  font-size: 0.9rem;
+  color: #b9b9c9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+}
+.pg-glance a:hover {
+  color: var(--brand-light);
+}
+
+.pg-body {
+  color: #dcdce8;
+  font-size: 0.96rem;
+  line-height: 1.68;
+}
+.pg-body p {
+  margin-bottom: 14px;
+}
+.pg-body h2 {
+  font-family: var(--font-brand);
+  font-size: 1.28rem;
+  color: #ffffff;
+  margin: 26px 0 10px;
+  line-height: 1.25;
+}
+.pg-body h3 {
+  font-family: var(--font-brand);
+  font-size: 1.06rem;
+  color: #ffffff;
+  margin: 18px 0 8px;
+}
+.pg-body ul, .pg-body ol {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+.pg-body li {
+  margin-bottom: 7px;
+}
+.pg-body a {
+  color: var(--brand-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pg-body strong {
+  color: #ffffff;
+}
+.pg-note {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #0c0c12;
+  border: 1px solid var(--border-strong);
+  margin: 18px 0;
+  font-size: 0.9rem;
+  color: #dcdce8;
+}
+
+/* Blog directory cards */
+.pg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.pg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #0d0d12;
+  border: 1px solid var(--border);
+  transition: transform .18s, border-color .2s;
+}
+.pg-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+.pg-card h3 {
+  font-family: var(--font-brand);
+  font-size: 1.14rem;
+  color: #fff;
+  line-height: 1.28;
+}
+.pg-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .pg-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Footer links */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+}
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  transition: color .2s;
+}
+.footer-links a:hover {
+  color: var(--brand-light);
+}
+
+/* Clean subnav directly below main header after removing duplicate logo bar */
+.pg-subnav {
+  margin-top: 0;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+.pg-wrap {
+  padding-top: 6px;
+}
