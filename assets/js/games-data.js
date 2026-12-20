@@ -9,7 +9,7 @@ window.DASHDOT_GAMES = [
     "icon": "puzzle",
     "thumb": "https://static.playgama.com/p-img/pg/tricky-story-friendly-help/icon/bd3cbbf7539d45ccbced9340b883b313?width=448",
     "embed": "https://playgama.com/export/game/tricky-story-friendly-help?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Tricky Story: Friendly Help Online Free — Brain Puzzle Game | DashDot",
+    "seoTitle": "Play Tricky Story: Friendly Help Online Free | DashDot",
     "seoDescription": "Play Tricky Story: Friendly Help free online. Solve clever brain teasers and funny daily-life puzzles in your browser — no download required.",
     "keywords": "tricky story friendly help, brain test game, tricky puzzle online, free browser puzzle, play brain teaser",
     "howToPlay": "Tap or drag objects on screen to solve each tricky scenario. Think outside the box and follow the hints to help characters."
@@ -39,7 +39,7 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/idle-vlogger-simulator/icon/4c27941e5998441fa0e49de086cfab7c?width=448",
     "embed": "https://playgama.com/export/game/idle-vlogger-simulator?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Idle Vlogger Simulator Online Free — YouTube Tycoon Game | DashDot",
+    "seoTitle": "Play Idle Vlogger Simulator Online Free | DashDot",
     "seoDescription": "Play Idle Vlogger Simulator free online. Grow your vlog channel, buy upgrades, and become a famous streamer in this idle simulation game.",
     "keywords": "idle vlogger simulator, vlogger tycoon, streamer idle game, simulation browser game, play vlogger game",
     "howToPlay": "Record videos, earn subscribers, and spend coins on better equipment to boost your channel growth while idle."
@@ -54,7 +54,7 @@ window.DASHDOT_GAMES = [
     "icon": "racer",
     "thumb": "https://static.playgama.com/p-img/pg/backfill/game-122257/icon/2e984308e759f2aaef47295ec0ffc9d016f8d2faf8b7a1a57a1a125e841d6498?width=448",
     "embed": "https://playgama.com/export/game/monster-truck-racing-game-truck-race?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Monster Truck Racing Game Online Free — Truck Race | DashDot",
+    "seoTitle": "Play Monster Truck Racing Online Free | DashDot",
     "seoDescription": "Play Monster Truck Racing free online. Crush obstacles, jump ramps, and race giant monster trucks on wild tracks in your browser.",
     "keywords": "monster truck racing, truck race game, monster truck game online, racing browser game, car racing free",
     "howToPlay": "Control speed and balance to jump over obstacles. Crush cars and reach the finish line before time runs out."
@@ -69,8 +69,8 @@ window.DASHDOT_GAMES = [
     "icon": "action",
     "thumb": "https://static.playgama.com/p-img/pg/escape-school-duel/icon/249dbf356b7042dc87d135d9988bbbce?width=448",
     "embed": "https://playgama.com/export/game/escape-school-duel?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Escape School Duel Online Free — Action Escape Game | DashDot",
-    "seoDescription": "Play Escape School Duel free online. Outsmart teachers and race to escape school in this fast action browser game.",
+    "seoTitle": "Play Escape School Duel Online Free | DashDot",
+    "seoDescription": "Play Escape School Duel free online. Outsmart teachers and race to escape school in this fast action browser game. Instant browser play, no downloads...",
     "keywords": "escape school duel, school escape game, action duel browser game, play escape school online",
     "howToPlay": "Move quickly, dodge teachers, and complete the escape route. React fast to win each school duel."
   },
@@ -84,8 +84,8 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/backfill/game-122965/icon/58cb8d20038682258122411aa34aab8a406d753638ad305a63ba31355a8a63d1?width=448",
     "embed": "https://playgama.com/export/game/robby-mini-games?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Robby Mini Games Online Free — Arcade Mini Games | DashDot",
-    "seoDescription": "Play Robby Mini Games free online. Enjoy a fun collection of quick arcade mini games starring Robby in your browser.",
+    "seoTitle": "Play Robby Mini Games Online Free | DashDot",
+    "seoDescription": "Play Robby Mini Games free online. Enjoy a fun collection of quick arcade mini games starring Robby in your browser. Instant browser play, no...",
     "keywords": "robby mini games, arcade mini games, quick browser games, play mini games online free",
     "howToPlay": "Pick any mini game from the collection and follow the on-screen controls to score points."
   },
@@ -99,8 +99,8 @@ window.DASHDOT_GAMES = [
     "icon": "racer",
     "thumb": "https://static.playgama.com/p-img/pg/traffic-rush-online/icon/f83b2c9d897d444e8f3b47b2a2a01fa7?width=448",
     "embed": "https://playgama.com/export/game/traffic-rush-online?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Traffic Rush Online Free — High Speed Traffic Racing | DashDot",
-    "seoDescription": "Play Traffic Rush Online free. Dodge cars at high speed and race through highway traffic in this fast browser driving game.",
+    "seoTitle": "Play Traffic Rush Online Online Free | DashDot",
+    "seoDescription": "Play Traffic Rush Online free. Dodge cars at high speed and race through highway traffic in this fast browser driving game. Instant browser play, no...",
     "keywords": "traffic rush online, traffic racing game, highway car game, dodge traffic browser game",
     "howToPlay": "Steer left and right to avoid traffic cars. Speed up and score as far as possible without crashing."
   },
@@ -114,8 +114,8 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/kitchen-crunch/icon/8da406841dd74a70ba3713e5f3c9e2b1?width=448",
     "embed": "https://playgama.com/export/game/kitchen-crunch?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Kitchen Crunch Online Free — Casual Cooking Game | DashDot",
-    "seoDescription": "Play Kitchen Crunch free online. Cook, match ingredients, and serve dishes in this fast-paced casual kitchen game.",
+    "seoTitle": "Play Kitchen Crunch Online Free | DashDot",
+    "seoDescription": "Play Kitchen Crunch free online. Cook, match ingredients, and serve dishes in this fast-paced casual kitchen game. Instant browser play, no downloads...",
     "keywords": "kitchen crunch, cooking game online, restaurant casual game, kitchen match game",
     "howToPlay": "Match ingredients and complete orders quickly. Serve customers before the timer runs out."
   },
@@ -129,8 +129,8 @@ window.DASHDOT_GAMES = [
     "icon": "action",
     "thumb": "https://static.playgama.com/p-img/pg/icon/bcfe051488304aa19c0d9c89ea1d2107?width=448",
     "embed": "https://playgama.com/export/game/empire-of-warriors?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Empire of Warriors Online Free — Strategy Battle Game | DashDot",
-    "seoDescription": "Play Empire of Warriors free online. Build your empire, train warriors, and conquer rival lands in this browser strategy game.",
+    "seoTitle": "Play Empire of Warriors Online Free | DashDot",
+    "seoDescription": "Play Empire of Warriors free online. Build your empire, train warriors, and conquer rival lands in this browser strategy game. Instant browser play,...",
     "keywords": "empire of warriors, strategy war game, battle strategy browser, play warriors game online",
     "howToPlay": "Recruit warriors, strengthen your base, and send troops into battle to expand your empire."
   },
@@ -144,8 +144,8 @@ window.DASHDOT_GAMES = [
     "icon": "racer",
     "thumb": "https://static.playgama.com/p-img/pg/icon/3c3d22635d3843b690f461c3e2431da8?width=448",
     "embed": "https://playgama.com/export/game/car-parking-driving-game?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Car Parking: Driving Game Online Free — Parking Simulator | DashDot",
-    "seoDescription": "Play Car Parking: Driving Game free online. Master precision parking and tricky driving challenges in your browser.",
+    "seoTitle": "Play Car Parking: Driving Game Online Free | DashDot",
+    "seoDescription": "Play Car Parking: Driving Game free online. Master precision parking and tricky driving challenges in your browser. Instant browser play, no downloads...",
     "keywords": "car parking driving game, parking simulator, car driving browser game, parking challenge online",
     "howToPlay": "Use steering and pedals to park the car in the marked spot without hitting obstacles."
   },
@@ -159,8 +159,8 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/basket-random/icon/5e177b56e0034c8cb50398a710a86568?width=448",
     "embed": "https://playgama.com/export/game/basket-random?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Basket Random Online Free — Physics Basketball Game | DashDot",
-    "seoDescription": "Play Basket Random free online. Chaotic physics basketball for one or two players — dunk, jump, and score funny baskets.",
+    "seoTitle": "Play Basket Random Online Free | DashDot",
+    "seoDescription": "Play Basket Random free online. Chaotic physics basketball for one or two players — dunk, jump, and score funny baskets. Instant browser play, no...",
     "keywords": "basket random, basketball physics game, 2 player sports game, random basketball browser",
     "howToPlay": "Jump and swing to hit the ball toward the hoop. Physics makes every match unpredictable."
   },
@@ -174,8 +174,8 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/icon/35c8e4078dad4f34ac7461074e77c94e?width=448",
     "embed": "https://playgama.com/export/game/wonder-goal-fun-football-kick?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Wonder Goal: Football Kick Online Free — Soccer Game | DashDot",
-    "seoDescription": "Play Wonder Goal: Football Kick free online. Flick, curve, and score amazing soccer goals in this fun browser football game.",
+    "seoTitle": "Play Wonder Goal: Football Kick Online Free | DashDot",
+    "seoDescription": "Play Wonder Goal: Football Kick free online. Flick, curve, and score amazing soccer goals in this fun browser football game. Instant browser play, no...",
     "keywords": "wonder goal football kick, soccer kick game, football browser game, penalty kick online",
     "howToPlay": "Swipe or drag to kick the football. Curve your shot around the goalkeeper to score."
   },
@@ -189,7 +189,7 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/dinosaur-park-jurassic-dino-world/icon/8d4eedfdf6524412811ddd84e8008fe6?width=448",
     "embed": "https://playgama.com/export/game/dinosaur-park-jurassic-dino-world?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Dinosaur Park: Jurassic World Online Free — Dino Adventure | DashDot",
+    "seoTitle": "Play Dinosaur Park: Jurassic World Online Free | DashDot",
     "seoDescription": "Play Dinosaur Park: Jurassic World free online. Explore a dinosaur park and manage a prehistoric Jurassic world in your browser.",
     "keywords": "dinosaur park jurassic world, dinosaur adventure game, jurassic park browser game, dino world online",
     "howToPlay": "Explore the park, manage dinosaurs, and complete park objectives as you build your prehistoric world."
@@ -204,8 +204,8 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/icon/f2cc63ff4f0645f68ce9f2973710d1fc?width=448",
     "embed": "https://playgama.com/export/game/clean-up-mini-games?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Clean Up Mini Games Online Free — Satisfying Cleaning Game | DashDot",
-    "seoDescription": "Play Clean Up Mini Games free online. Enjoy satisfying cleaning and organization challenges in quick casual mini games.",
+    "seoTitle": "Play Clean Up Mini Games Online Free | DashDot",
+    "seoDescription": "Play Clean Up Mini Games free online. Enjoy satisfying cleaning and organization challenges in quick casual mini games. Instant browser play, no...",
     "keywords": "clean up mini games, satisfying cleaning game, casual mini games, asmr clean up",
     "howToPlay": "Complete each cleaning task by tapping and dragging items into place for a satisfying finish."
   },
@@ -234,8 +234,8 @@ window.DASHDOT_GAMES = [
     "icon": "puzzle",
     "thumb": "https://static.playgama.com/p-img/pg/backfill/game-120683/icon/f164b00f04e3e78d877ed0732583e34dbbefbca74bd0ea936c68ae698956cad3?width=448",
     "embed": "https://playgama.com/export/game/liquid--sort?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Liquid Sort Online Free — Water Color Sorting Puzzle | DashDot",
-    "seoDescription": "Play Liquid Sort free online. Pour and sort colorful liquids into matching tubes in this relaxing water color puzzle game.",
+    "seoTitle": "Play Liquid Sort Online Free | DashDot",
+    "seoDescription": "Play Liquid Sort free online. Pour and sort colorful liquids into matching tubes in this relaxing water color puzzle game. Instant browser play, no...",
     "keywords": "liquid sort puzzle, water sort game, color sorting puzzle, liquid sort online free",
     "howToPlay": "Tap a tube to pour its top liquid into another tube. Match all colors in each tube to clear the level."
   },
@@ -249,8 +249,8 @@ window.DASHDOT_GAMES = [
     "icon": "action",
     "thumb": "https://static.playgama.com/p-img/pg/backfill/game-120132/icon/6f87b8206c4776d3f9488616cd9f164140e06e78368cc3fd089efc77d06e725f?width=448",
     "embed": "https://playgama.com/export/game/boys--battle-for-the-district?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Boys: Battle for the District Online Free — Action Brawler | DashDot",
-    "seoDescription": "Play Boys: Battle for the District free online. Fight for control of the district in a fast street action brawler browser game.",
+    "seoTitle": "Play Boys: Battle for the District Online Free | DashDot",
+    "seoDescription": "Play Boys: Battle for the District free online. Fight for control of the district in a fast street action brawler browser game. Instant browser play,...",
     "keywords": "boys battle for the district, street action game, district brawler browser, fight game online",
     "howToPlay": "Move around the street and attack rival fighters. Defeat enemies to take control of the district."
   },
@@ -264,7 +264,7 @@ window.DASHDOT_GAMES = [
     "icon": "puzzle",
     "thumb": "https://static.playgama.com/p-img/pg/backfill/game-109142/icon/381c1a532bb0205d1c9dab3719479accc98d5a23a337da5d4a931f1a25085d05?width=448",
     "embed": "https://playgama.com/export/game/hidden-objects-home-sweet-home?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Hidden Objects: Home Sweet Home Online Free | DashDot",
+    "seoTitle": "Play Hidden Objects: Home Sweet Home Online... | DashDot",
     "seoDescription": "Play Hidden Objects: Home Sweet Home free online. Search cozy home scenes and find all hidden objects in this relaxing puzzle game.",
     "keywords": "hidden objects home sweet home, find hidden objects game, puzzle hidden object browser",
     "howToPlay": "Scan each room carefully and tap the hidden items listed on the checklist to complete the scene."
@@ -279,8 +279,8 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/icon/e636da1e134e4f1cb5c7b5968622ce44?width=448",
     "embed": "https://playgama.com/export/game/field-master?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Field Master Online Free — Sports Field Game | DashDot",
-    "seoDescription": "Play Field Master free online. Take control of the field and master every play in this quick sports browser game.",
+    "seoTitle": "Play Field Master Online Free | DashDot",
+    "seoDescription": "Play Field Master free online. Take control of the field and master every play in this quick sports browser game. Instant browser play, no downloads...",
     "keywords": "field master sports game, football field browser game, play field master online",
     "howToPlay": "Control your player, time your kicks, and score points to master the field."
   },
@@ -294,8 +294,8 @@ window.DASHDOT_GAMES = [
     "icon": "racer",
     "thumb": "https://static.playgama.com/p-img/pg/icon/869c08e2d1fa49f293d60422117365ed?width=448",
     "embed": "https://playgama.com/export/game/car-crash-sandbox?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Car Crash Sandbox Online Free — Driving Physics Game | DashDot",
-    "seoDescription": "Play Car Crash Sandbox free online. Crash, smash, and test car physics in an open driving sandbox browser game.",
+    "seoTitle": "Play Car Crash Sandbox Online Free | DashDot",
+    "seoDescription": "Play Car Crash Sandbox free online. Crash, smash, and test car physics in an open driving sandbox browser game. Instant browser play, no downloads...",
     "keywords": "car crash sandbox, car crash physics game, driving sandbox browser, smash cars online",
     "howToPlay": "Drive freely, hit ramps, and crash cars to see realistic physics effects in the sandbox."
   },
@@ -309,8 +309,8 @@ window.DASHDOT_GAMES = [
     "icon": "arcade",
     "thumb": "https://static.playgama.com/p-img/pg/age-of-heroes/icon/cc3d6b873852451a94931332e45e20a9?width=448",
     "embed": "https://playgama.com/export/game/age-of-heroes?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Age of Heroes Online Free — Simulation Game | DashDot",
-    "seoDescription": "Play Age of Heroes free online on DashDot. Build a hero army, defend towers and conquer eras in Age of Heroes! Welcome to Age of Heroes — a world where heroes are born, armies march through eras, and every battle decides the fate of an empire. Lead an army, build fortresses, and guide your warriors to victory in epic battles from ancient times to the future. RPG elements and tower defense battles await you across eras, wars, and legendary castle sieges! Gather an army, develop heroes, protect every tower, and lead your knights through the ages — from ancient battles to futuristic warfare. Each era brings a new battle, a new tower, a new evolution. LEAD HEROES TO VICTORY You are the strategist and commander who decides the outcome of every battle. Create a squad of heroes and pets, combine the power of knights, mages, and warriors from different eras. Develop tower defense tactics and strike first. • Tactical battles and diverse game modes • Tower defense elements and fortress attacks • PvP battles between top teams • Heroes from different eras ready to fight for territories ERAS, CENTURIES AND THE EVOLUTION OF WAR",
+    "seoTitle": "Play Age of Heroes Online Free | DashDot",
+    "seoDescription": "Play Age of Heroes free online on DashDot. Build a hero army, defend towers and conquer eras in Age of Heroes! Welcome to Age of Heroes — a world...",
     "keywords": "Age of Heroes, Simulation browser game, free online game, play Age of Heroes",
     "howToPlay": "Follow the on-screen controls to play Age of Heroes directly in your browser. No download required."
   }
