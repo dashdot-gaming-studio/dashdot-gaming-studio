@@ -298,5 +298,20 @@ window.DASHDOT_GAMES = [
     "seoDescription": "Play Car Crash Sandbox free online. Crash, smash, and test car physics in an open driving sandbox browser game.",
     "keywords": "car crash sandbox, car crash physics game, driving sandbox browser, smash cars online",
     "howToPlay": "Drive freely, hit ramps, and crash cars to see realistic physics effects in the sandbox."
+  },
+  {
+    "id": "age-of-heroes",
+    "title": "Age of Heroes",
+    "category": "Simulation",
+    "meta": "Simulation • Game",
+    "description": "Build a hero army, defend towers and conquer eras in Age of Heroes! Welcome to Age of Heroes — a world where heroes are born, armies march through eras, and every battle decides the fate of an empire. Lead an army, build fortresses, and guide your warriors to victory in epic battles from ancient times to the future. RPG elements and tower defense battles await you across eras, wars, and legendary castle sieges! Gather an army, develop heroes, protect every tower, and lead your knights through the ages — from ancient battles to futuristic warfare. Each era brings a new battle, a new tower, a new evolution. LEAD HEROES TO VICTORY You are the strategist and commander who decides the outcome of every battle. Create a squad of heroes and pets, combine the power of knights, mages, and warriors from different eras. Develop tower defense tactics and strike first. • Tactical battles and diverse game modes • Tower defense elements and fortress attacks • PvP battles between top teams • Heroes from different eras ready to fight for territories ERAS, CENTURIES AND THE EVOLUTION OF WAR",
+    "tags": "age of heroes simulation browser game free online",
+    "icon": "arcade",
+    "thumb": "https://static.playgama.com/p-img/pg/age-of-heroes/icon/cc3d6b873852451a94931332e45e20a9?width=448",
+    "embed": "https://playgama.com/export/game/age-of-heroes?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
+    "seoTitle": "Play Age of Heroes Online Free — Simulation Game | DashDot",
+    "seoDescription": "Play Age of Heroes free online on DashDot. Build a hero army, defend towers and conquer eras in Age of Heroes! Welcome to Age of Heroes — a world where heroes are born, armies march through eras, and every battle decides the fate of an empire. Lead an army, build fortresses, and guide your warriors to victory in epic battles from ancient times to the future. RPG elements and tower defense battles await you across eras, wars, and legendary castle sieges! Gather an army, develop heroes, protect every tower, and lead your knights through the ages — from ancient battles to futuristic warfare. Each era brings a new battle, a new tower, a new evolution. LEAD HEROES TO VICTORY You are the strategist and commander who decides the outcome of every battle. Create a squad of heroes and pets, combine the power of knights, mages, and warriors from different eras. Develop tower defense tactics and strike first. • Tactical battles and diverse game modes • Tower defense elements and fortress attacks • PvP battles between top teams • Heroes from different eras ready to fight for territories ERAS, CENTURIES AND THE EVOLUTION OF WAR",
+    "keywords": "Age of Heroes, Simulation browser game, free online game, play Age of Heroes",
+    "howToPlay": "Follow the on-screen controls to play Age of Heroes directly in your browser. No download required."
   }
 ];
