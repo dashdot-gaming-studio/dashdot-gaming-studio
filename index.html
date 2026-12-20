@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DashDot — Play Free 2D Browser Games | DashDot Gaming Studio</title>
-  <meta name="description" content="DashDot Gaming Studio builds quick-to-play 2D browser games. Explore Racing, Runner, and Riding titles." />
+  <meta name="description" content="DashDot Gaming Studio serves worldwide 2D browser games and develops original DashDot titles." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/favicon.svg" />
@@ -20,20 +20,13 @@
         <span class="brand-name">DashDot</span>
       </a>
 
-      <div class="header-search">
-        <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-        </svg>
-        <input id="globalSearch" type="search" placeholder="Search games or categories..." autocomplete="off" aria-label="Search games" />
-      </div>
-
       <div class="header-actions">
-        <a class="pill-link" href="#collection">Games</a>
+        <a class="pill-link" href="games.html">Games</a>
         <a class="pill-link" href="#about">About</a>
         <button id="menuToggle" class="menu-btn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
       </div>
     </div>
-</header>
+  </header>
 
   <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
 
@@ -43,11 +36,11 @@
       <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">✕</button>
     </div>
     <div class="drawer-links">
-      <a href="#collection" data-drawer-cat="all" data-close-drawer>All games</a>
-      <a href="#collection" data-drawer-cat="Racing" data-close-drawer>Racing</a>
-      <a href="#collection" data-drawer-cat="Runner" data-close-drawer>Runner</a>
-      <a href="#collection" data-drawer-cat="Riding" data-close-drawer>Riding</a>
+      <a href="index.html" data-close-drawer>Home</a>
+      <a href="games.html" data-close-drawer>DashDot Games</a>
+      <a href="#playables" data-close-drawer>Playables</a>
       <a href="#about" data-close-drawer>About DashDot</a>
+      <a href="https://github.com/dashdot-gaming-studio/dashdot-gaming-studio" target="_blank" rel="noopener noreferrer" data-close-drawer>Star on GitHub</a>
     </div>
     <div class="drawer-meta">
       <span>DashDot Gaming Studio</span>
@@ -56,7 +49,7 @@
     </div>
   </nav>
 
-<main>
+  <main>
     <section class="hero">
       <div class="hero-copy">
         <h1>Good games.<br><span class="grad-text">Zero fuss.</span></h1>
@@ -67,7 +60,7 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn-primary" href="#collection">Browse games</a>
+          <a class="btn-primary" href="games.html">Open DashDot Games</a>
           <a class="btn-ghost btn-github" href="https://github.com/dashdot-gaming-studio/dashdot-gaming-studio" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
               <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
@@ -131,132 +124,150 @@
           <h2>A small studio making <span class="grad-text">playful things.</span></h2>
         </div>
         <div class="about-copy">
-          <p>DashDot Gaming Studio creates original 2D browser games designed to be easy to start and hard to put down. Every title is built for instant play on desktop and mobile.</p>
-          <p>Current lineup: <strong>SuperCar 2D</strong>, <strong>GoRun 2D</strong>, and <strong>BikeRider 2D</strong> — built for clean, fast browser sessions.</p>
+          <p>DashDot Gaming Studio serves instant 2D browser games worldwide while developing original titles locally for future release.</p>
+          <p>Original lineup in development: <strong>SuperCar 2D</strong>, <strong>GoRun 2D</strong>, and <strong>BikeRider 2D</strong>.</p>
           <a class="mail-link" href="mailto:dashdot.gaming.studio@gmail.com">dashdot.gaming.studio@gmail.com</a>
         </div>
       </div>
     </section>
 
-    <section id="collection" class="section collection-section">
-      <div class="section-head collection-head">
-        <div>
-          <span class="section-kicker">THE COLLECTION</span>
-          <h2 id="collectionTitle">Find your next game</h2>
-          <p class="collection-lead">We have recently launched 3 games — quick to pick up and built for instant browser play.</p>
+    <section id="playables" class="section playables-section">
+      <div class="playables-header">
+        <div class="playables-title-row">
+          <span class="playables-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <circle cx="7" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="7" r="2"/>
+              <circle cx="7" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="17" cy="12" r="2"/>
+              <circle cx="7" cy="17" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+            </svg>
+          </span>
+          <div>
+            <div class="playables-title">DashDot Playables <span>›</span></div>
+            <div class="playables-sub">Instant games, no downloads</div>
+          </div>
         </div>
-        <span class="result-count" id="resultCount">3 games</span>
+        <a class="playables-all-link" href="games.html">Open DashDot Games</a>
       </div>
 
-      <div class="filter-row" id="filterRow" role="tablist" aria-label="Genre filters">
-        <button class="filter-chip active" data-category="all" type="button">All games</button>
-        <button class="filter-chip" data-category="Racing" type="button">Racing</button>
-        <button class="filter-chip" data-category="Runner" type="button">Runner</button>
-        <button class="filter-chip" data-category="Riding" type="button">Riding</button>
-      </div>
+      <div class="playables-row" id="playablesRow">
 
-      <div class="app-store-list" id="gamesGrid">
-
-        <!-- SuperCar 2D -->
-        <article class="game-card store-app" data-category="Racing" data-tags="racing 2d new" data-title="SuperCar 2D speed mode">
-          <div class="app-icon icon-supercar" aria-hidden="true">
-            <svg viewBox="0 0 96 96" width="76" height="76">
-              <defs>
-                <linearGradient id="scBg" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="#2563eb"/>
-                  <stop offset="0.6" stop-color="#1d4ed8"/>
-                  <stop offset="1" stop-color="#0b1120"/>
-                </linearGradient>
-              </defs>
-              <rect width="96" height="96" rx="22" fill="url(#scBg)"/>
-              <path d="M12 66 H84" stroke="#9b7bfa" stroke-width="3" stroke-dasharray="8 7" opacity=".85"/>
-              <path d="M22 62 L30 45 Q33 40 39 40 H61 Q67 40 70 45 L78 62 Z" fill="#f8fafc"/>
-              <path d="M35 46 H57 L62 55 H30 Z" fill="#38bdf8" opacity=".9"/>
-              <circle cx="32" cy="64" r="8" fill="#0f172a" stroke="#9b7bfa" stroke-width="3"/>
-              <circle cx="68" cy="64" r="8" fill="#0f172a" stroke="#9b7bfa" stroke-width="3"/>
-              <path d="M16 30 H34 M22 22 H46" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-            </svg>
+        <article class="playable-item">
+          <div class="playable-card card-blue">
+            <div class="playable-thumb">
+              <svg viewBox="0 0 180 230" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="pCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs>
+                <rect width="180" height="230" fill="url(#pCar)"/>
+                <path d="M0 185 H180" stroke="#9b7bfa" stroke-width="4" stroke-dasharray="14 12"/>
+                <path d="M38 165 L52 126 Q58 114 72 114 H108 Q122 114 128 126 L142 165 Z" fill="#f8fafc"/>
+                <path d="M62 132 H118 L128 152 H52 Z" fill="#38bdf8" opacity=".9"/>
+                <circle cx="64" cy="168" r="14" fill="#0f172a" stroke="#9b7bfa" stroke-width="5"/>
+                <circle cx="116" cy="168" r="14" fill="#0f172a" stroke="#9b7bfa" stroke-width="5"/>
+                <path d="M24 62 H64 M34 78 H80" stroke="#93c5fd" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+              </svg>
+            </div>
+            <span class="playable-btn soon">Coming Soon</span>
           </div>
-
-          <div class="app-info">
-            <div class="app-top">
+          <div class="playable-meta">
+            <div class="playable-name-row">
               <h3>SuperCar 2D</h3>
-              <span class="badge-soon">Coming Soon</span>
+              <span class="dots">⋮</span>
             </div>
-            <span class="app-genre">Racing • 2D</span>
-            <p>Fast arcade racing with tight lanes and instant retries.</p>
-</div>
+            <span class="playable-plays">Local build • Racing</span>
+            <div class="playable-rating">
+              <span class="rating-sq">DGS</span>
+              <span class="age-pill">2D</span>
+            </div>
+          </div>
         </article>
 
-        <!-- GoRun 2D -->
-        <article class="game-card store-app" data-category="Runner" data-tags="runner 2d new" data-title="GoRun 2D keep moving">
-          <div class="app-icon icon-gorun" aria-hidden="true">
-            <svg viewBox="0 0 96 96" width="76" height="76">
-              <defs>
-                <linearGradient id="grBg" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="#8b5cf6"/>
-                  <stop offset="0.6" stop-color="#6d28d9"/>
-                  <stop offset="1" stop-color="#1e1b4b"/>
-                </linearGradient>
-              </defs>
-              <rect width="96" height="96" rx="22" fill="url(#grBg)"/>
-              <circle cx="70" cy="28" r="14" fill="#c4b5fd" opacity=".22"/>
-              <path d="M14 74 L42 62 L64 72 L82 60 V76 H14 Z" fill="#120f26" opacity=".7"/>
-              <circle cx="49" cy="30" r="6" fill="#ffffff"/>
-              <path d="M47 38 L38 55 L52 62 L48 76 M46 43 L62 50 L69 44 M46 43 L34 48" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <path d="M16 40 H32 M12 50 H28" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-            </svg>
+        <article class="playable-item">
+          <div class="playable-card card-purple">
+            <div class="playable-thumb">
+              <svg viewBox="0 0 180 230" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="pRun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
+                <rect width="180" height="230" fill="url(#pRun)"/>
+                <circle cx="140" cy="52" r="26" fill="#c4b5fd" opacity=".25"/>
+                <path d="M0 180 L55 148 L112 176 L180 138 V230 H0 Z" fill="#120f26" opacity=".8"/>
+                <circle cx="92" cy="78" r="14" fill="#fff"/>
+                <path d="M88 96 L68 134 L98 148 L90 184 M86 106 L122 122 L136 106 M86 106 L60 116" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+            <span class="playable-btn soon">Coming Soon</span>
           </div>
-
-          <div class="app-info">
-            <div class="app-top">
+          <div class="playable-meta">
+            <div class="playable-name-row">
               <h3>GoRun 2D</h3>
-              <span class="badge-soon">Coming Soon</span>
+              <span class="dots">⋮</span>
             </div>
-            <span class="app-genre">Runner • 2D</span>
-            <p>Endless sprinting with clean jumps, slides, and rhythm.</p>
-</div>
-        </article>
-
-        <!-- BikeRider 2D -->
-        <article class="game-card store-app" data-category="Riding" data-tags="riding 2d new" data-title="BikeRider 2D ride your way">
-          <div class="app-icon icon-bikerider" aria-hidden="true">
-            <svg viewBox="0 0 96 96" width="76" height="76">
-              <defs>
-                <linearGradient id="brBg" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stop-color="#0f766e"/>
-                  <stop offset="0.6" stop-color="#0d9488"/>
-                  <stop offset="1" stop-color="#042f2e"/>
-                </linearGradient>
-              </defs>
-              <rect width="96" height="96" rx="22" fill="url(#brBg)"/>
-              <path d="M12 68 Q48 56 84 66 V84 H12 Z" fill="#03211f" opacity=".8"/>
-              <circle cx="32" cy="64" r="12" fill="none" stroke="#99f6e4" stroke-width="4.5"/>
-              <circle cx="64" cy="64" r="12" fill="none" stroke="#99f6e4" stroke-width="4.5"/>
-              <path d="M32 64 L44 44 L56 48 L64 64 M44 44 L52 64 L56 48 M43 39 H57" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <path d="M66 26 H80 M60 34 H76" stroke="#5eead4" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-            </svg>
+            <span class="playable-plays">Local build • Runner</span>
+            <div class="playable-rating">
+              <span class="rating-sq">DGS</span>
+              <span class="age-pill">2D</span>
+            </div>
           </div>
-
-          <div class="app-info">
-            <div class="app-top">
-              <h3>BikeRider 2D</h3>
-              <span class="badge-soon">Coming Soon</span>
-            </div>
-            <span class="app-genre">Riding • 2D</span>
-            <p>Balance, throttle, and flow over side-scrolling tracks.</p>
-</div>
         </article>
 
-      </div>
+        <article class="playable-item">
+          <div class="playable-card card-teal">
+            <div class="playable-thumb">
+              <svg viewBox="0 0 180 230" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="pBike" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#042f2e"/></linearGradient></defs>
+                <rect width="180" height="230" fill="url(#pBike)"/>
+                <path d="M0 172 Q90 138 180 168 V230 H0 Z" fill="#03211f" opacity=".85"/>
+                <circle cx="62" cy="158" r="26" fill="none" stroke="#99f6e4" stroke-width="9"/>
+                <circle cx="126" cy="158" r="26" fill="none" stroke="#99f6e4" stroke-width="9"/>
+                <path d="M62 158 L88 112 L114 120 L126 158 M88 112 L104 158 L114 120 M84 100 H116" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M118 54 H152 M106 72 H146" stroke="#5eead4" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+              </svg>
+            </div>
+            <span class="playable-btn soon">Coming Soon</span>
+          </div>
+          <div class="playable-meta">
+            <div class="playable-name-row">
+              <h3>BikeRider 2D</h3>
+              <span class="dots">⋮</span>
+            </div>
+            <span class="playable-plays">Local build • Riding</span>
+            <div class="playable-rating">
+              <span class="rating-sq">DGS</span>
+              <span class="age-pill">2D</span>
+            </div>
+          </div>
+        </article>
 
-      <div id="emptyState" class="empty-state" hidden>
-        <h3>No games in this filter yet</h3>
-        <p>Try another category or reset the filters to view all games.</p>
-        <button class="btn-primary" id="emptyReset" type="button">Show all games</button>
+        <article class="playable-item">
+          <a class="playable-card-link" href="games.html?game=dinosaur-game">
+            <div class="playable-card card-pink">
+              <div class="playable-thumb">
+                <svg viewBox="0 0 180 230" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="pMore" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#3b0764"/></linearGradient></defs>
+                  <rect width="180" height="230" fill="url(#pMore)"/>
+                  <circle cx="90" cy="95" r="42" fill="rgba(255,255,255,.12)"/>
+                  <path d="M78 76 L114 95 L78 114 Z" fill="#fff"/>
+                  <rect x="34" y="152" width="112" height="14" rx="7" fill="rgba(255,255,255,.28)"/>
+                  <rect x="50" y="176" width="80" height="10" rx="5" fill="rgba(255,255,255,.18)"/>
+                </svg>
+              </div>
+              <span class="playable-btn">Play</span>
+            </div>
+            <div class="playable-meta">
+              <div class="playable-name-row">
+                <h3>Dinosaur Game</h3>
+                <span class="dots">⋮</span>
+              </div>
+              <span class="playable-plays">Playable now • Arcade</span>
+              <div class="playable-rating">
+                <span class="rating-sq">DGS</span>
+                <span class="age-pill">2D</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
       </div>
     </section>
-  </main>
+
+</main>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -268,6 +279,8 @@
     </div>
   </footer>
 
+  <script src="assets/js/games-data.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/playables-home.js"></script>
 </body>
 </html>

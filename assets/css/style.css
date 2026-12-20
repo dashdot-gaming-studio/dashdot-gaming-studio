@@ -640,3 +640,402 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
   color: var(--brand-light);
   letter-spacing: 0.01em;
 }
+
+/* Worldwide section on homepage */
+.worldwide-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(140deg, rgba(155, 123, 250, .16), #0b0b10);
+  border: 1px solid rgba(155, 123, 250, .35);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .5);
+}
+.worldwide-copy strong {
+  font-family: var(--font-brand);
+  font-size: 1.22rem;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 6px;
+}
+.worldwide-copy p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 620px;
+}
+@media (min-width: 640px) {
+  .worldwide-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* DashDot Games page + Embedded player */
+.games-hero { padding-top: 28px; }
+.play-pill {
+  flex-shrink: 0;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--brand);
+  color: #000000;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.play-pill:hover { filter: brightness(1.1); }
+
+.player-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+.player-shell {
+  width: min(1100px, 100%);
+  height: min(84vh, 760px);
+  background: #08080d;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .8);
+}
+.player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #0e0e15;
+  border-bottom: 1px solid var(--border);
+}
+.player-title-wrap { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.player-title-wrap strong { font-family: var(--font-brand); font-size: 1.02rem; color: #fff; }
+.player-title-wrap span { font-size: 0.74rem; color: var(--muted); }
+.player-controls { display: flex; align-items: center; gap: 8px; }
+.player-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--brand-soft);
+  color: var(--brand-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.player-close { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; }
+.player-stage { flex: 1; background: #000; }
+.player-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Push header actions (Menu) to the right side */
+.header-inner {
+  justify-content: space-between;
+}
+.header-actions {
+  margin-left: auto;
+}
+
+/* YouTube Playables-style shelf */
+.playables-section {
+  padding-top: 32px;
+}
+
+.playables-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.playables-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.playables-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #9b7bfa;
+  color: #000000;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(155, 123, 250, .35);
+}
+
+.playables-title {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #ffffff;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.playables-title span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.playables-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.playables-all-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand-light);
+  white-space: nowrap;
+}
+
+.playables-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.playables-row::-webkit-scrollbar { display: none; }
+
+.playable-item {
+  width: 168px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.playable-card-link {
+  display: block;
+}
+
+.playable-card {
+  padding: 8px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform .18s, border-color .2s;
+}
+
+.playable-item:hover .playable-card {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.card-blue { background: #172036; }
+.card-purple { background: #251b3d; }
+.card-teal { background: #102d2c; }
+.card-pink { background: #2a1638; }
+
+.playable-thumb {
+  width: 100%;
+  aspect-ratio: 150 / 190;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #05050a;
+}
+.playable-thumb svg { width: 100%; height: 100%; display: block; }
+
+.playable-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #0b1a33;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.playable-btn.soon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #d7d7e8;
+  font-size: 0.8rem;
+}
+
+.playable-meta {
+  padding: 10px 2px 0;
+}
+
+.playable-name-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.playable-name-row h3 {
+  font-family: var(--font-ui);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.playable-name-row .dots {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.playable-plays {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.playable-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.rating-sq {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #1b1b26;
+  border: 1px solid rgba(255,255,255,.14);
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 0.68rem;
+  color: var(--brand-light);
+}
+
+.age-pill {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.08);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #cfd0e6;
+}
+
+/* Playgama real embed player */
+.playgama-player-card {
+  background: #0b0b10;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+}
+
+.playgama-embed-wrap {
+  position: relative;
+  width: 100%;
+  height: min(74vh, 580px);
+  min-height: 380px;
+  background: #000000;
+}
+
+.playgama-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.game-info-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  background: #0e0e15;
+  border-top: 1px solid var(--border);
+}
+
+.game-info-strip strong {
+  display: block;
+  font-family: var(--font-brand);
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.game-info-strip span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.small-btn {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+}
+
+/* Games catalog + top player actions */
+.catalog-section {
+  padding-top: 36px;
+}
+
+.player-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.player-top-actions .filter-chip {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 1:1 thumbnail ratio support */
+.app-icon {
+  aspect-ratio: 1 / 1;
+}
+.app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Playables home mini-card thumbnails 1:1 */
+.playable-thumb {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #05050a;
+}
+.playable-thumb img,
+.playable-thumb svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

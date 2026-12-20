@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sky Runner 2D</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0618;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;font-weight:700;font-size:14px;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="hud"><span>SKY RUNNER 2D</span><span id="score">0</span></div>
+<canvas id="c"></canvas>
+<script>
+const c=document.getElementById("c"),x=c.getContext("2d"),sEl=document.getElementById("score");
+let w,h,px=0,py=0,vy=0,plats=[],score=0,over=false;
+function fit(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+fit();
+function reset(){px=innerWidth/2;py=innerHeight*0.65;vy=0;plats=[{x:innerWidth/2-45,y:innerHeight*0.7,w:90}];score=0;over=false}
+reset();
+function jump(){if(over){reset();return}if(vy>-1)vy=-11}
+addEventListener("pointerdown",jump);addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="ArrowUp")jump()});
+function loop(){
+  x.fillStyle="#0b0618";x.fillRect(0,0,innerWidth,innerHeight);
+  vy+=0.45;py+=vy;
+  if(px<innerWidth/2)px+=2;else if(px>innerWidth-30)px-=1;
+  if(score%18===0){const y=(plats[plats.length-1]?.y||innerHeight)-85;plats.push({x:Math.random()*(innerWidth-110)+10,y,w:90})}
+  for(let i=plats.length-1;i>=0;i--){
+    const p=plats[i];p.y+=2.2;
+    x.fillStyle="#8b5cf6";x.fillRect(p.x,p.y,p.w,12);
+    if(vy>0&&px>p.x&&px<p.x+p.w&&py>=p.y-8&&py<=p.y+12){py=p.y-8;vy=-10;score+=2}
+  }
+  if(py>innerHeight+40)over=true;
+  sEl.textContent=score;
+  x.fillStyle="#fff";x.beginPath();x.arc(px,py,10,0,7);x.fill();
+  if(over){x.fillStyle="rgba(0,0,0,.75)";x.fillRect(0,0,innerWidth,innerHeight);x.fillStyle="#b39cff";x.font="bold 26px Fredoka,sans-serif";x.textAlign="center";x.fillText("Game Over",innerWidth/2,innerHeight/2);x.fillStyle="#fff";x.font="15px sans-serif";x.fillText("Tap to restart",innerWidth/2,innerHeight/2+28)}
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
