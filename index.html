@@ -1,135 +1,293 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d12">
-  <meta name="description" content="Discover original 2D games from DashDot. Explore racing, running and riding games made for quick, fun play.">
-  <title>DashDot — Play Something Fun</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DashDot — Play Free 2D Browser Games | DashDot Gaming Studio</title>
+  <meta name="description" content="DashDot Gaming Studio builds quick-to-play 2D browser games. Explore Racing, Runner, and Riding titles coming soon." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#" aria-label="DashDot home">
-        <span class="brand-mark" aria-hidden="true">DGS</span>
-        <span class="brand-name">Dash<span>Dot</span></span>
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="DashDot Home">
+        <span class="brand-name">DashDot</span>
       </a>
 
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="#games">Games</a>
-        <a class="nav-link" href="#about">About</a>
-      </nav>
+      <div class="header-search">
+        <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="globalSearch" type="search" placeholder="Search" autocomplete="off" aria-label="Search games" />
+      </div>
 
-      <a class="header-cta" href="#games">Explore games <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="pill-link" href="#collection">Games</a>
+        <a class="pill-link" href="#about">About</a>
+        <button id="menuToggle" class="menu-btn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
     </div>
+
+    <nav id="mobileDrawer" class="drawer" aria-label="Mobile navigation">
+      <div class="drawer-links">
+        <a href="#categories" data-close-drawer>All categories</a>
+        <a href="#trending" data-close-drawer>Trending now</a>
+        <a href="#collection" data-close-drawer>New &amp; upcoming</a>
+        <a href="#about" data-close-drawer>About DashDot</a>
+      </div>
+      <div class="drawer-meta">
+        <span>DashDot Gaming Studio</span>
+        <span class="dot-sep">•</span>
+        <span>Browser 2D Games</span>
+      </div>
+    </nav>
   </header>
 
-  <main id="main">
+  <main>
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> Independent game studio</p>
-          <h1>Good games.<br><span>Zero fuss.</span></h1>
-          <p class="hero-description">
-            Quick to pick up, fun to come back to. Explore original games from DashDot.
-          </p>
-          <a class="primary-button" href="#games">Explore the games <span aria-hidden="true">↓</span></a>
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> DASHDOT GAMING STUDIO</span>
+        <h1>Good games.<br><span class="grad-text">Zero fuss.</span></h1>
+        <p>Original 2D browser games built for quick sessions and repeat runs. No installs, no clutter — just clean arcade fun.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#categories">Browse categories</a>
+          <a class="btn-ghost" href="#collection">View lineup</a>
         </div>
+        <div class="hero-stats">
+          <div><strong>03</strong><span>Upcoming titles</span></div>
+          <div><strong>2D</strong><span>Browser native</span></div>
+          <div><strong>2026</strong><span>Studio launch</span></div>
+        </div>
+      </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-core"><span>D</span></div>
-          <div class="art-label">MADE TO PLAY</div>
-          <div class="art-star star-one">✦</div>
-          <div class="art-star star-two">✦</div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="wordmark-showcase">
+          <span class="showcase-kicker">INDEPENDENT STUDIO</span>
+          <div class="showcase-word">Dash<span>Dot</span></div>
+          <div class="showcase-dashline">
+            <span class="dash-bar"></span>
+            <span class="dash-dot"></span>
+          </div>
+          <span class="showcase-sub">MADE TO PLAY</span>
         </div>
       </div>
     </section>
 
-    <section class="games-section container" id="games">
-      <div class="section-heading">
+    <section id="categories" class="section categories-section">
+      <div class="section-head">
         <div>
-          <p class="eyebrow">The collection</p>
-          <h2>Find your next game</h2>
+          <span class="section-kicker">EXPLORE BY CATEGORY</span>
+          <h2>What do you want to play?</h2>
         </div>
-        <label class="search-box">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <span class="visually-hidden">Search games</span>
-          <input id="game-search" type="search" placeholder="Search games..." autocomplete="off">
-        </label>
+        <button class="reset-btn" id="resetFilters" type="button">Reset filters</button>
       </div>
 
-      <div class="filters" role="group" aria-label="Filter games">
-        <button class="filter-button selected" type="button" data-filter="all" aria-pressed="true">All games</button>
-        <button class="filter-button" type="button" data-filter="racing" aria-pressed="false">Racing</button>
-        <button class="filter-button" type="button" data-filter="runner" aria-pressed="false">Runner</button>
-        <button class="filter-button" type="button" data-filter="riding" aria-pressed="false">Riding</button>
+      <div class="quick-tabs" role="tablist" aria-label="Quick filters">
+        <button class="quick-tab active" data-quick="all" type="button">All games</button>
+        <button class="quick-tab" data-quick="trending" type="button">Trending now</button>
+        <button class="quick-tab" data-quick="new" type="button">New</button>
+        <button class="quick-tab" data-quick="2d" type="button">2D</button>
       </div>
 
-      <div class="game-grid" id="game-grid">
-        <article class="game-card" data-category="racing" data-title="SuperCar 2D">
-          <div class="game-art art-car">
-            <span class="art-number">01</span>
-            <span class="art-name">SPEED<br>MODE</span>
-            <span class="art-symbol" aria-hidden="true">↗</span>
-          </div>
-          <div class="game-info">
-            <div><p class="game-category">Racing · 2D</p><h3>SuperCar 2D</h3></div>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="game-card" data-category="runner" data-title="GoRun 2D">
-          <div class="game-art art-runner">
-            <span class="art-number">02</span>
-            <span class="art-name">KEEP<br>MOVING</span>
-            <span class="art-symbol" aria-hidden="true">»</span>
-          </div>
-          <div class="game-info">
-            <div><p class="game-category">Runner · 2D</p><h3>GoRun 2D</h3></div>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="game-card" data-category="riding" data-title="BikeRider 2D">
-          <div class="game-art art-bike">
-            <span class="art-number">03</span>
-            <span class="art-name">RIDE<br>YOUR WAY</span>
-            <span class="art-symbol" aria-hidden="true">↗</span>
-          </div>
-          <div class="game-info">
-            <div><p class="game-category">Riding · 2D</p><h3>BikeRider 2D</h3></div>
-            <span class="coming-soon">Coming soon</span>
-          </div>
-        </article>
+      <div class="category-grid" id="categoryGrid">
+        <button class="cat-tile active" data-category="all" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+          <span>All games</span>
+        </button>
+        <button class="cat-tile" data-category="Racing" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16l1.2-4.2A3 3 0 019.1 9.5h5.8a3 3 0 012.9 2.3L19 16"/><rect x="3" y="16" width="18" height="3.5" rx="1.5"/><circle cx="7" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span>
+          <span>Racing</span>
+        </button>
+        <button class="cat-tile" data-category="Runner" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14.5" cy="5" r="2"/><path d="M13 8l-3 5 3 2 1 5"/><path d="M10 13l-4 3"/><path d="M8.5 9.5L6 11"/></svg></span>
+          <span>Runner</span>
+        </button>
+        <button class="cat-tile" data-category="Riding" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-7h5l3 7"/><path d="M9.5 10l3 7"/><path d="M14 7h3"/></svg></span>
+          <span>Riding</span>
+        </button>
+        <button class="cat-tile" data-category="Arcade" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V8M5.5 9.5h3"/><circle cx="16.5" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="18.5" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><path d="M7.5 15.5h9a4 4 0 004-4V9a4 4 0 00-4-4h-9a4 4 0 00-4 4v2.5a4 4 0 004 4z"/></svg></span>
+          <span>Arcade</span>
+        </button>
+        <button class="cat-tile" data-category="Action" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+          <span>Action</span>
+        </button>
+        <button class="cat-tile" data-category="Skill" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+          <span>Skill</span>
+        </button>
+        <button class="cat-tile" data-category="Simulation" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l5-3V7l7-3v9l4 2.5V19H4z"/></svg></span>
+          <span>Simulation</span>
+        </button>
+        <button class="cat-tile" data-category="Coming Soon" type="button">
+          <span class="cat-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <span>Coming soon</span>
+        </button>
       </div>
-
-      <p class="empty-state" id="empty-state" hidden>No games match that search. Try another title or category.</p>
     </section>
 
-    <section class="about-section" id="about">
-      <div class="container about-inner">
-        <p class="eyebrow">About DashDot</p>
-        <h2>A small studio making<br><span>playful things.</span></h2>
-        <p>DashDot Gaming Studio creates original games designed to be easy to enjoy and hard to put down.</p>
+    <section id="trending" class="section trending-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">TRENDING NOW</span>
+          <h2>Studio spotlight</h2>
+        </div>
+        <span class="head-note">All titles in active development</span>
+      </div>
+
+      <div class="spotlight-track">
+        <article class="spotlight-card spot-1">
+          <div class="spot-tag">Racing • 2D</div>
+          <h3>SuperCar 2D</h3>
+          <p>Top-down high-speed lane racing built for short, replayable runs.</p>
+          <span class="badge-soon">Coming Soon</span>
+        </article>
+        <article class="spotlight-card spot-2">
+          <div class="spot-tag">Runner • 2D</div>
+          <h3>GoRun 2D</h3>
+          <p>Momentum-based endless runner with clean controls and quick restarts.</p>
+          <span class="badge-soon">Coming Soon</span>
+        </article>
+        <article class="spotlight-card spot-3">
+          <div class="spot-tag">Riding • 2D</div>
+          <h3>BikeRider 2D</h3>
+          <p>Side-scrolling bike handling across shifting terrain and ramps.</p>
+          <span class="badge-soon">Coming Soon</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="collection" class="section collection-section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">THE COLLECTION</span>
+          <h2 id="collectionTitle">Find your next game</h2>
+        </div>
+        <span class="result-count" id="resultCount">3 games</span>
+      </div>
+
+      <div class="filter-row" id="filterRow" role="tablist" aria-label="Genre filters">
+        <button class="filter-chip active" data-category="all" type="button">All games</button>
+        <button class="filter-chip" data-category="Racing" type="button">Racing</button>
+        <button class="filter-chip" data-category="Runner" type="button">Runner</button>
+        <button class="filter-chip" data-category="Riding" type="button">Riding</button>
+      </div>
+
+      <div class="games-grid" id="gamesGrid">
+        <article class="game-card" data-category="Racing" data-tags="racing 2d trending new" data-title="SuperCar 2D speed mode">
+          <div class="game-cover cover-racing">
+            <span class="cover-index">01</span>
+            <svg class="cover-art" viewBox="0 0 320 160" aria-hidden="true">
+              <defs><linearGradient id="skyR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#05050a"/></linearGradient></defs>
+              <rect width="320" height="160" fill="url(#skyR)"/>
+              <path d="M0 118 L320 118 L320 160 L0 160 Z" fill="#050508"/>
+              <path d="M40 132 H280" stroke="#9b7bfa" stroke-width="3" stroke-dasharray="16 12" opacity=".8"/>
+              <path d="M70 118 L96 88 H210 L244 118 Z" fill="#60a5fa" opacity=".25"/>
+              <path d="M96 118 L116 94 H196 L222 118 Z" fill="#e0f2fe"/>
+              <circle cx="118" cy="120" r="12" fill="#0f172a" stroke="#9b7bfa" stroke-width="3"/>
+              <circle cx="208" cy="120" r="12" fill="#0f172a" stroke="#9b7bfa" stroke-width="3"/>
+              <path d="M8 62 H64 M20 78 H78 M6 94 H54" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+            </svg>
+            <div class="cover-title">SPEED<br>MODE</div>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span>Racing • 2D</span><span class="badge-soon">Coming Soon</span></div>
+            <h3>SuperCar 2D</h3>
+            <p>Fast arcade racing with tight lanes and instant retries.</p>
+            <div class="card-foot"><span class="status-dot"></span><span>In development</span></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="Runner" data-tags="runner 2d trending new" data-title="GoRun 2D keep moving">
+          <div class="game-cover cover-runner">
+            <span class="cover-index">02</span>
+            <svg class="cover-art" viewBox="0 0 320 160" aria-hidden="true">
+              <defs><linearGradient id="skyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#090612"/></linearGradient></defs>
+              <rect width="320" height="160" fill="url(#skyG)"/>
+              <circle cx="250" cy="48" r="34" fill="#c4b5fd" opacity=".2"/>
+              <path d="M0 126 H320 V160 H0 Z" fill="#080610"/>
+              <path d="M0 126 L64 96 L124 126 L190 92 L260 126 L320 104 V126 Z" fill="#4c1d95" opacity=".7"/>
+              <circle cx="152" cy="60" r="9" fill="#fff"/>
+              <path d="M150 72 L140 96 L154 108 L160 128 M150 78 L172 88 L184 82 M150 78 L132 84" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M30 62 H74 M18 78 H62" stroke="#9b7bfa" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            </svg>
+            <div class="cover-title">KEEP<br>MOVING</div>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span>Runner • 2D</span><span class="badge-soon">Coming Soon</span></div>
+            <h3>GoRun 2D</h3>
+            <p>Endless sprinting with clean jumps, slides, and rhythm.</p>
+            <div class="card-foot"><span class="status-dot"></span><span>In development</span></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="Riding" data-tags="riding 2d new" data-title="BikeRider 2D ride your way">
+          <div class="game-cover cover-riding">
+            <span class="cover-index">03</span>
+            <svg class="cover-art" viewBox="0 0 320 160" aria-hidden="true">
+              <defs><linearGradient id="skyB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#040a0a"/></linearGradient></defs>
+              <rect width="320" height="160" fill="url(#skyB)"/>
+              <path d="M0 122 Q80 94 160 118 T320 112 V160 H0 Z" fill="#031c1a"/>
+              <path d="M0 132 Q90 112 180 128 T320 124" stroke="#2dd4bf" stroke-width="3" fill="none" opacity=".6"/>
+              <circle cx="122" cy="116" r="16" fill="none" stroke="#99f6e4" stroke-width="5"/>
+              <circle cx="206" cy="116" r="16" fill="none" stroke="#99f6e4" stroke-width="5"/>
+              <path d="M122 116 L152 88 L182 96 L206 116 M152 88 L170 116 L182 96 M150 80 H172" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M226 64 H274 M240 78 H282" stroke="#5eead4" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            </svg>
+            <div class="cover-title">RIDE<br>YOUR WAY</div>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span>Riding • 2D</span><span class="badge-soon">Coming Soon</span></div>
+            <h3>BikeRider 2D</h3>
+            <p>Balance, throttle, and flow over side-scrolling tracks.</p>
+            <div class="card-foot"><span class="status-dot"></span><span>In development</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <h3>No games in this filter yet</h3>
+        <p>New DashDot titles are still in development. Try another category or reset the filters.</p>
+        <button class="btn-primary" id="emptyReset" type="button">Show all games</button>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section">
+      <div class="about-card">
+        <div>
+          <span class="section-kicker">ABOUT DASHDOT</span>
+          <h2>A small studio making <span class="grad-text">playful things.</span></h2>
+        </div>
+        <div class="about-copy">
+          <p>DashDot Gaming Studio creates original 2D browser games designed to be easy to start and hard to put down. Every title is built for instant play on desktop and mobile.</p>
+          <p>Current lineup: <strong>SuperCar 2D</strong>, <strong>GoRun 2D</strong>, and <strong>BikeRider 2D</strong> — all in active development and releasing soon.</p>
+          <a class="mail-link" href="mailto:dashdot.gaming.studio@gmail.com">dashdot.gaming.studio@gmail.com</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand footer-brand" href="#" aria-label="DashDot home">
-        <span class="brand-mark" aria-hidden="true">DGS</span>
-        <span class="brand-name">Dash<span>Dot</span></span>
-      </a>
-      <p>© 2026. DashDot Gaming Studio.</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">DashDot</span>
+        <span class="footer-sub">DashDot Gaming Studio • Browser 2D games</span>
+      </div>
+      <p class="copyright">© 2026. DashDot Gaming Studio.</p>
     </div>
   </footer>
+
+  <script src="assets/js/app.js"></script>
 </body>
 </html>

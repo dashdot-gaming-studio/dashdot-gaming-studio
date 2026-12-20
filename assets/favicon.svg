@@ -1,12 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#72a7ff"/>
-      <stop offset="1" stop-color="#b18aff"/>
+    <linearGradient id="dgsPurple" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b7a0ff"/>
+      <stop offset="0.55" stop-color="#9b7bfa"/>
+      <stop offset="1" stop-color="#7c5ce6"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="#0b0d12"/>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g)"/>
-  <text x="32" y="37" text-anchor="middle" font-family="Arial,sans-serif"
-        font-size="15" font-weight="900" letter-spacing="-1.5" fill="#0b0d12">DGS</text>
+  <rect width="64" height="64" rx="14" fill="#050507"/>
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="12.8" fill="none" stroke="#9b7bfa" stroke-opacity="0.45" stroke-width="2.2"/>
+  <g fill="none" stroke="url(#dgsPurple)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 19.5 V44.5 H13 C17.5 44.5 20 40.5 20 32 C20 23.5 17.5 19.5 13 19.5 H8 Z"/>
+    <path d="M38.2 24.2 C37.2 20.8 34.8 19.2 31.6 19.2 C27 19.2 24.6 23.6 24.6 32 C24.6 40.4 27 44.8 31.8 44.8 C36.8 44.8 38.8 41.6 38.8 37.2 V32.8 H32.6"/>
+    <path d="M55 24.2 C54.2 20.8 51.8 19.2 48.8 19.2 C45.2 19.2 43 21.4 43 24.6 C43 28 45.4 29.5 49 31 C52.6 32.5 55.4 34.2 55.4 38 C55.4 42 52.8 44.8 48.8 44.8 C45.6 44.8 43.4 43.2 42.5 40.2"/>
+  </g>
+  <line x1="21.5" y1="54" x2="33" y2="54" stroke="#b7a0ff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="39" cy="54" r="1.8" fill="#b7a0ff"/>
 </svg>
