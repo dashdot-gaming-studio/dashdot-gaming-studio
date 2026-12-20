@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c12">
+  <title>DashDot Gaming Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c12;
+      --panel: #12141d;
+      --text: #f4f5fa;
+      --muted: #a1a5b5;
+      --blue: #65a7ff;
+      --purple: #b48cff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+
+    .wrap { width: min(920px, 90%); margin: auto; }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid #232531;
+    }
+
+    .brand {
+      color: var(--blue);
+      font-weight: 750;
+      letter-spacing: .04em;
+    }
+
+    main { padding: 72px 0; }
+
+    .eyebrow { color: var(--purple); }
+
+    h1 {
+      max-width: 650px;
+      margin: 12px 0;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      line-height: 1.05;
+    }
+
+    h1 span { color: var(--blue); }
+
+    .intro { max-width: 540px; color: var(--muted); }
+
+    h2 { margin-top: 56px; }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid #252735;
+      border-radius: 14px;
+    }
+
+    .card h3 { margin: 0 0 6px; color: var(--purple); }
+    .card p { margin: 0; color: var(--muted); }
+    .status { display: inline-block; margin-top: 18px; color: var(--blue); }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #232531;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">DashDot Gaming Studio</div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Small games. Big fun.</p>
+    <h1>Welcome to <span>DashDot</span></h1>
+    <p class="intro">
+      We make simple, fun games for everyone. Pick a game and get ready to play.
+    </p>
+
+    <h2>Our Games</h2>
+    <section class="games">
+      <article class="card">
+        <h3>SuperCar 2D</h3>
+        <p>A fast-paced 2D car game.</p>
+        <span class="status">Coming soon</span>
+      </article>
+
+      <article class="card">
+        <h3>GoRun 2D</h3>
+        <p>Run, jump, and see how far you can go.</p>
+        <span class="status">Coming soon</span>
+      </article>
+
+      <article class="card">
+        <h3>BikeRider 2D</h3>
+        <p>Ride through a fun 2D world.</p>
+        <span class="status">Coming soon</span>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 DashDot Gaming Studio</div>
+  </footer>
+</body>
+</html>
