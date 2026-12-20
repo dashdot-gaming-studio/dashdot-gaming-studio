@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dashdot.ownowl.app/sitemap.xml
+
+Disallow: /dgs-console-7c9f4a2e1b.html
