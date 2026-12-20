@@ -68,6 +68,8 @@
 
   const allGames = GAMES.map((g, i) => ({
     id: String(g.id || `game-${i + 1}`).replace(/[^a-z0-9-_]/gi, ""),
+    seoTitle: String(g.seoTitle || ""),
+    seoDescription: String(g.seoDescription || ""),
     title: String(g.title || g.name || `Game ${i + 1}`),
     category: String(g.category || "Arcade"),
     meta: String(g.meta || `${g.category || "Arcade"} • Game`),
@@ -148,8 +150,8 @@
     frame.src = game.embed;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    document.title = `${game.title} — Play Free Online | DashDot Games`;
-    if (metaDesc) metaDesc.setAttribute("content", `Play ${game.title} free online on DashDot. ${game.description}`);
+    document.title = game.seoTitle || `${game.title} — Play Free Online | DashDot Games`;
+    if (metaDesc) metaDesc.setAttribute("content", game.seoDescription || `Play ${game.title} free online on DashDot. ${game.description}`);
     syncFsUi();
     if (updateUrl) {
       const url = new URL(window.location.href);
@@ -190,7 +192,7 @@
         </div>
         <div class="app-info">
           <div class="app-top">
-            <h3>${escapeHtml(g.title)}</h3>
+            <h3><a href="games/${escapeHtml(g.id)}.html">${escapeHtml(g.title)}</a></h3>
             <button class="play-pill" type="button" data-play="${escapeHtml(g.id)}" aria-label="Play ${escapeHtml(g.title)}">Play</button>
           </div>
           <span class="app-genre">${escapeHtml(g.meta)}</span>
