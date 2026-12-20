@@ -3,119 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0c12">
-  <title>DashDot Gaming Studio</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0c12;
-      --panel: #12141d;
-      --text: #f4f5fa;
-      --muted: #a1a5b5;
-      --blue: #65a7ff;
-      --purple: #b48cff;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 system-ui, sans-serif;
-    }
-
-    .wrap { width: min(920px, 90%); margin: auto; }
-
-    header {
-      padding: 24px 0;
-      border-bottom: 1px solid #232531;
-    }
-
-    .brand {
-      color: var(--blue);
-      font-weight: 750;
-      letter-spacing: .04em;
-    }
-
-    main { padding: 72px 0; }
-
-    .eyebrow { color: var(--purple); }
-
-    h1 {
-      max-width: 650px;
-      margin: 12px 0;
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      line-height: 1.05;
-    }
-
-    h1 span { color: var(--blue); }
-
-    .intro { max-width: 540px; color: var(--muted); }
-
-    h2 { margin-top: 56px; }
-
-    .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      padding: 20px;
-      background: var(--panel);
-      border: 1px solid #252735;
-      border-radius: 14px;
-    }
-
-    .card h3 { margin: 0 0 6px; color: var(--purple); }
-    .card p { margin: 0; color: var(--muted); }
-    .status { display: inline-block; margin-top: 18px; color: var(--blue); }
-
-    footer {
-      padding: 24px 0;
-      border-top: 1px solid #232531;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-  </style>
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Discover original 2D games from DashDot. Explore racing, running and riding games made for quick, fun play.">
+  <title>DashDot — Play Something Fun</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap brand">DashDot Gaming Studio</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="DashDot home">
+        <span class="brand-mark" aria-hidden="true">DGS</span>
+        <span class="brand-name">Dash<span>Dot</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#games">Games</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+
+      <a class="header-cta" href="#games">Explore games <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
-  <main class="wrap">
-    <p class="eyebrow">Small games. Big fun.</p>
-    <h1>Welcome to <span>DashDot</span></h1>
-    <p class="intro">
-      We make simple, fun games for everyone. Pick a game and get ready to play.
-    </p>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Independent game studio</p>
+          <h1>Good games.<br><span>Zero fuss.</span></h1>
+          <p class="hero-description">
+            Quick to pick up, fun to come back to. Explore original games from DashDot.
+          </p>
+          <a class="primary-button" href="#games">Explore the games <span aria-hidden="true">↓</span></a>
+        </div>
 
-    <h2>Our Games</h2>
-    <section class="games">
-      <article class="card">
-        <h3>SuperCar 2D</h3>
-        <p>A fast-paced 2D car game.</p>
-        <span class="status">Coming soon</span>
-      </article>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-core"><span>D</span></div>
+          <div class="art-label">MADE TO PLAY</div>
+          <div class="art-star star-one">✦</div>
+          <div class="art-star star-two">✦</div>
+        </div>
+      </div>
+    </section>
 
-      <article class="card">
-        <h3>GoRun 2D</h3>
-        <p>Run, jump, and see how far you can go.</p>
-        <span class="status">Coming soon</span>
-      </article>
+    <section class="games-section container" id="games">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2>Find your next game</h2>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search games</span>
+          <input id="game-search" type="search" placeholder="Search games..." autocomplete="off">
+        </label>
+      </div>
 
-      <article class="card">
-        <h3>BikeRider 2D</h3>
-        <p>Ride through a fun 2D world.</p>
-        <span class="status">Coming soon</span>
-      </article>
+      <div class="filters" role="group" aria-label="Filter games">
+        <button class="filter-button selected" type="button" data-filter="all" aria-pressed="true">All games</button>
+        <button class="filter-button" type="button" data-filter="racing" aria-pressed="false">Racing</button>
+        <button class="filter-button" type="button" data-filter="runner" aria-pressed="false">Runner</button>
+        <button class="filter-button" type="button" data-filter="riding" aria-pressed="false">Riding</button>
+      </div>
+
+      <div class="game-grid" id="game-grid">
+        <article class="game-card" data-category="racing" data-title="SuperCar 2D">
+          <div class="game-art art-car">
+            <span class="art-number">01</span>
+            <span class="art-name">SPEED<br>MODE</span>
+            <span class="art-symbol" aria-hidden="true">↗</span>
+          </div>
+          <div class="game-info">
+            <div><p class="game-category">Racing · 2D</p><h3>SuperCar 2D</h3></div>
+            <span class="coming-soon">Coming soon</span>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="runner" data-title="GoRun 2D">
+          <div class="game-art art-runner">
+            <span class="art-number">02</span>
+            <span class="art-name">KEEP<br>MOVING</span>
+            <span class="art-symbol" aria-hidden="true">»</span>
+          </div>
+          <div class="game-info">
+            <div><p class="game-category">Runner · 2D</p><h3>GoRun 2D</h3></div>
+            <span class="coming-soon">Coming soon</span>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="riding" data-title="BikeRider 2D">
+          <div class="game-art art-bike">
+            <span class="art-number">03</span>
+            <span class="art-name">RIDE<br>YOUR WAY</span>
+            <span class="art-symbol" aria-hidden="true">↗</span>
+          </div>
+          <div class="game-info">
+            <div><p class="game-category">Riding · 2D</p><h3>BikeRider 2D</h3></div>
+            <span class="coming-soon">Coming soon</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-state" id="empty-state" hidden>No games match that search. Try another title or category.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-inner">
+        <p class="eyebrow">About DashDot</p>
+        <h2>A small studio making<br><span>playful things.</span></h2>
+        <p>DashDot Gaming Studio creates original games designed to be easy to enjoy and hard to put down.</p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">© 2026 DashDot Gaming Studio</div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#" aria-label="DashDot home">
+        <span class="brand-mark" aria-hidden="true">DGS</span>
+        <span class="brand-name">Dash<span>Dot</span></span>
+      </a>
+      <p>© 2026. DashDot Gaming Studio.</p>
+    </div>
   </footer>
 </body>
 </html>
