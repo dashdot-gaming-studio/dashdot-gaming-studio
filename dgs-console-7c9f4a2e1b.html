@@ -195,7 +195,7 @@ $("publishBtn").onclick=publish;
 const pingBtnEl=document.getElementById("pingBtn");
 if(pingBtnEl){pingBtnEl.onclick=async()=>{
   try{
-    const r=await fetch("/sitemap.xml");
+    const r=await fetch("/sitemap.xml?t="+Date.now(),{cache:"no-store"});
     const txt=await r.text();
     const urls=[...txt.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
     log("Pinging "+urls.length+" URLs to IndexNow...");
