@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot</title>
+<meta name="description" content="Behind-the-scenes look at how DashDot builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
+<meta name="keywords" content="fast browser games, how we built dashdot, web performance games, lightweight game portal, instant play ux" />
+<meta name="theme-color" content="#000000" />
+<meta name="google-site-verification" content="X9ByAqkD1qNX551U3nsONTU22JgMQmZsSI3ajeLsm1s" />
+<link rel="canonical" href="https://dashdot.ownowl.app/blog/browser-game-under-2-seconds.html" />
+<meta property="og:site_name" content="DashDot" />
+<meta property="og:title" content="How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot" />
+<meta property="og:description" content="Behind-the-scenes look at how DashDot builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
+<meta property="og:url" content="https://dashdot.ownowl.app/blog/browser-game-under-2-seconds.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot" />
+<meta name="twitter:description" content="Behind-the-scenes look at how DashDot builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
+<meta name="twitter:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261221c" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot",
+  "description": "Behind-the-scenes look at how DashDot builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX.",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "author": {
+    "@type": "Organization",
+    "name": "DashDot Gaming Studio"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DashDot Gaming Studio",
+    "url": "https://dashdot.ownowl.app/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dashdot.ownowl.app/apple-touch-icon.png"
+    }
+  },
+  "mainEntityOfPage": "https://dashdot.ownowl.app/blog/browser-game-under-2-seconds.html",
+  "image": "https://dashdot.ownowl.app/apple-touch-icon.png"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="/" aria-label="DashDot Home"><span class="brand-name">DashDot</span><span class="brand-sub">Blog</span></a>
+<div class="header-actions">
+<a class="pill-link" href="/">Home</a>
+<a class="pill-link" href="/games.html">Games</a>
+<a class="pill-link" href="/blog.html">Blog</a>
+</div>
+</div>
+</header>
+<main class="pg-wrap" id="article">
+<nav class="pg-subnav" aria-label="Blog navigation">
+<a href="/">Home</a>
+<a href="/blog.html">General</a>
+<a href="/games.html">Catalog</a>
+<a href="/blog/how-we-embed-games.html">Embedding</a>
+<a href="/terms.html">Terms</a>
+<a href="/disclaimer.html">Disclaimer</a>
+</nav>
+<article>
+<header class="pg-article-head">
+<span class="pg-kicker">BEHIND THE SCENES</span>
+<h1 class="pg-title">How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot</h1>
+<div class="pg-meta-pills">
+<span class="pg-pill">Published 21 December 2026</span>
+<span class="pg-pill">4 min read</span>
+</div>
+<p class="pg-byline">by DashDot Gaming Studio</p>
+</header>
+<div class="pg-body">
+<p>Speed matters for browser games. If a portal takes too long to load, players leave before the first game starts. DashDot is built around a simple rule: make it load and play fast.</p>
+<h2>1. Keep pages lightweight</h2>
+<p>The site uses clean HTML, a single CSS file and small JavaScript bundles. No heavy frameworks or unnecessary libraries are loaded on first visit.</p>
+<h2>2. Lazy-load embedded games</h2>
+<p>Games are embedded in iframes only when the player chooses Play. The catalog page stays light, and game assets load on demand.</p>
+<h2>3. Use fast static hosting</h2>
+<p>DashDot is hosted on GitHub Pages, which serves static files quickly and reliably over HTTPS with a global CDN.</p>
+<h2>4. Cache-bust with versions</h2>
+<p>Styles and scripts include a version query string so browsers can cache them safely while still getting fresh updates after a deploy.</p>
+<h2>5. Zero-install UX</h2>
+<p>No sign-up, no downloads, no install prompts. The player only needs to pick a game and tap Play.</p>
+<h2>6. Measure and improve</h2>
+<p>Core Web Vitals and Search Console reports guide ongoing improvements to layout stability and load time.</p>
+<div class="pg-note">See the result for yourself — open <a href="/games.html">DashDot Games</a> and try a game.</div>
+</div>
+</article>
+</main>
+<section class="social-strip" aria-label="DashDot links">
+<div class="social-strip-inner">
+<a class="social-btn" href="/blog.html">← All articles</a>
+<a class="social-btn" href="/games.html">Play games</a>
+</div>
+</section>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand"><span class="brand-name">DashDot</span><span class="footer-sub">Free browser games</span></div>
+<div class="footer-links"><a href="/">Home</a><a href="/games.html">Games</a><a href="/blog.html">Blog</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a></div>
+<p class="copyright">© 2026. DashDot Gaming Studio.</p>
+</div>
+</footer>
+</body>
+</html>
