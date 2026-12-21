@@ -1,5 +1,20 @@
 window.DASHDOT_GAMES = [
   {
+    "id": "flapup",
+    "title": "FlapUp",
+    "category": "Arcade",
+    "meta": "Arcade • Tap & Fly",
+    "description": "Tap to flap your wings and guide your bird upward through tricky tower obstacles. Time your jumps carefully and climb as high as you can!",
+    "tags": "flapup arcade browser game free online",
+    "icon": "arcade",
+    "thumb": "https://pinpinzap.com/lovable-uploads/9ac7ce1a-b3e2-48ac-863b-260f8280afdc.png",
+    "embed": "https://media.pinpinteam.com/plugin/birdieTower/index.html?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
+    "seoTitle": "Play FlapUp Online Free — Arcade Game | DashDot",
+    "seoDescription": "Play FlapUp free online on DashDot. Tap to flap your wings and guide your bird upward through tricky tower obstacles. Time your jumps carefully and climb as high as you can!",
+    "keywords": "FlapUp, Arcade browser game, free online game, play FlapUp",
+    "howToPlay": "Follow the on-screen controls to play FlapUp directly in your browser. No download required."
+  },
+  {
     "id": "tricky-story-friendly-help",
     "title": "Tricky Story: Friendly Help",
     "category": "Puzzle",
