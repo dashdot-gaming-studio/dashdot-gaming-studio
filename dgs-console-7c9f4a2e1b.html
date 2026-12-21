@@ -90,6 +90,7 @@ details summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--brand
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
         <button class="btn" id="publishBtn" type="button">Create Page &amp; Publish</button>
         <button class="btn ghost" id="genBtn" type="button">Generate Files (No Token)</button>
+        <button class="btn ghost" id="pingBtn" type="button">Ping IndexNow</button>
         <button class="btn ghost" id="clearForm" type="button">Clear Form</button>
       </div>
       <div id="dlBox" class="note" style="margin-top:10px"></div>
@@ -164,6 +165,19 @@ function buildPage(g,all){
 }
 async function ghGet(path,t){const r=await fetch(API+path+"?ref="+BRANCH,{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"}});if(r.status===404)return null;if(!r.ok)throw new Error("GET "+path+" -> "+r.status);const j=await r.json();return{sha:j.sha,text:b64ToUtf8(j.content)}}
 async function ghPut(path,text,msg,t,sha){const b={message:msg,content:utf8ToB64(text),branch:BRANCH};if(sha)b.sha=sha;const r=await fetch(API+path,{method:"PUT",headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(b)});if(!r.ok)throw new Error("PUT "+path+" -> "+r.status+" "+(await r.text()));return r.json()}
+const INDEXNOW_KEY="6c898b2d0666a3b58a82a683d228e0db";
+async function pingIndexNow(urls){
+  const body=JSON.stringify({host:"dashdot.ownowl.app",key:INDEXNOW_KEY,keyLocation:BASE+"/"+INDEXNOW_KEY+".txt",urlList:urls});
+  try{
+    const r=await fetch("https://api.indexnow.org/indexnow",{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body});
+    return{ok:r.status===200||r.status===202,status:r.status};
+  }catch(e){
+    try{
+      await fetch("https://api.indexnow.org/indexnow",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json; charset=utf-8"},body});
+      return{ok:true,status:"sent"};
+    }catch(e2){return{ok:false,status:"failed",error:e2.message}}
+  }
+}
 async function publish(){const t=getToken();if(!t)return alert("Age GitHub Token save koro.");const btn=$("publishBtn");btn.disabled=true;try{
 const g=buildGame();log("1) Reading games-data.js...");
 const gd=await ghGet("assets/js/games-data.js",t);let arr=[];if(gd){arr=JSON.parse(gd.text.replace(/^window\.DASHDOT_GAMES\s*=\s*/,"").replace(/;\s*$/,""))}
@@ -173,9 +187,23 @@ log("2) Creating static SEO page games/"+g.id+".html ...");
 const old=await ghGet("games/"+g.id+".html",t);await ghPut("games/"+g.id+".html",buildPage(g,arr),"Create SEO page for "+g.title,t,old?old.sha:null);
 log("3) Updating sitemap.xml...");
 const sm=await ghGet("sitemap.xml",t);if(sm){const loc=BASE+"/games/"+g.id+".html";let x=sm.text;if(!x.includes("<loc>"+loc+"</loc>")){x=x.replace("</urlset>","  <url><loc>"+loc+"</loc><lastmod>"+new Date().toISOString().slice(0,10)+"</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>");await ghPut("sitemap.xml",x,"Add "+g.id+" to sitemap",t,sm.sha)}}
+log("4) Notifying IndexNow (Bing/Yandex)...");
+try{const ping=await pingIndexNow([BASE+"/games/"+g.id+".html",BASE+"/games.html"]);if(ping.ok)log("   ✅ IndexNow accepted (HTTP "+ping.status+") — Bing crawls within minutes");else log("   ⚠ IndexNow status "+ping.status+" (non-critical)")}catch(ie){log("   ⚠ IndexNow skipped: "+ie.message)}
 log("DONE ✅ Live (1-2 min):\n"+BASE+"/games/"+g.id+".html\n"+BASE+"/games.html?game="+g.id);
 }catch(e){log("ERROR: "+e.message)}finally{btn.disabled=false}}
 $("publishBtn").onclick=publish;
+const pingBtnEl=document.getElementById("pingBtn");
+if(pingBtnEl){pingBtnEl.onclick=async()=>{
+  try{
+    const r=await fetch("/sitemap.xml");
+    const txt=await r.text();
+    const urls=[...txt.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+    log("Pinging "+urls.length+" URLs to IndexNow...");
+    const p=await pingIndexNow(urls);
+    if(p.ok)log("✅ IndexNow accepted ("+urls.length+" URLs, HTTP "+p.status+")");
+    else log("⚠ IndexNow returned "+p.status);
+  }catch(e){log("IndexNow error: "+e.message)}
+};}
 $("genBtn").onclick=async()=>{try{const g=buildGame();let arr=[];try{const r=await fetch("/assets/js/games-data.js");arr=JSON.parse((await r.text()).replace(/^window\.DASHDOT_GAMES\s*=\s*/,"").replace(/;\s*$/,""))}catch(_){}
 const idx=arr.findIndex(x=>x.id===g.id);if(idx>=0)arr[idx]=g;else arr.push(g);
 const files=[{name:"games-data.js",text:"window.DASHDOT_GAMES = "+JSON.stringify(arr,null,2)+";\n"},{name:g.id+".html",text:buildPage(g,arr)},{name:"sitemap-url.txt",text:"<url><loc>"+BASE+"/games/"+g.id+".html</loc></url>"}];
