@@ -1,5 +1,20 @@
 window.DASHDOT_GAMES = [
   {
+    "id": "supercar-2d",
+    "title": "SuperCar 2D",
+    "category": "Racing",
+    "meta": "Racing • 2D • Arcade",
+    "description": "Dodge traffic, survive the highway and beat your best distance in a fast top-down 2D racer.",
+    "tags": "supercar 2d racing browser game free online",
+    "icon": "racer",
+    "thumb": "https://i.ibb.co.com/KxxQmmD9/1797857243881.jpg",
+    "embed": "https://dashdot.ownowl.app/games-src/supercar-2d/index.html?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
+    "seoTitle": "Play SuperCar 2D Online Free — Racing Game | DashDot",
+    "seoDescription": "Play SuperCar 2D free online on DashDot. Dodge traffic, survive the highway and beat your best distance in a fast top-down 2D racer.",
+    "keywords": "SuperCar 2D, Racing browser game, free online game, play SuperCar 2D",
+    "howToPlay": "Follow the on-screen controls to play SuperCar 2D directly in your browser. No download required."
+  },
+  {
     "id": "flapup",
     "title": "FlapUp",
     "category": "Arcade",
