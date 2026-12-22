@@ -83,8 +83,9 @@
       <h1>Crash!</h1>
       <div class="score-big" id="finalScore">0</div>
       <p>Best: <strong id="bestOver">0</strong></p>
-      <button id="reviveBtn" class="btn" type="button" style="display:none">Watch Ad to Continue</button>
-      <button id="restartBtn" class="btn btn-ghost-dark" type="button">Play Again</button>
+      <button id="reviveBtn" class="btn" type="button" style="display:none;display:none !important;" hidden>Pay 10 Coins</button>
+      <button id="restartBtn" class="btn btn-ghost-dark btn-primary" type="button">Play Again</button>
+      <button id="playOtherGamesBtn" class="btn btn-ghost-dark" type="button">Play other games</button>
     </div>
   </div>
 
@@ -108,11 +109,11 @@
 
       <div class="setting-group">
         <div class="setting-label">Speed</div>
-        <div class="seg-row" id="speedSeg">
-          <button data-speed="1" type="button">1×</button>
-          <button data-speed="1.25" type="button">1.25×</button>
-          <button data-speed="1.5" type="button">1.5×</button>
-        </div>
+        <div id="speedSeg" class="speed-seg" role="group" aria-label="Speed">
+        <button type="button" class="speed-btn active" data-speed="1.5">1.5x</button>
+        <button type="button" class="speed-btn" data-speed="2">2x</button>
+        <button type="button" class="speed-btn" data-speed="2.5">2.5x</button>
+      </div>
       </div>
 
       <button id="resetBestBtn" class="btn btn-ghost-dark" type="button">Reset Best Score</button>

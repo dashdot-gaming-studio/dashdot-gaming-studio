@@ -57,7 +57,7 @@
     memoryStore.best = v;
     try {
       if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
-        window.bridge.storage.set(BEST_KEY, v);
+        Promise.resolve(window.bridge.storage.set(BEST_KEY, v)).catch(() => {});
       }
     } catch (_) {}
   }
@@ -520,6 +520,7 @@
   }
 
   function startGame() {
+    reviveUsedThisRun = false; trackedRunCoins = 0; loadBank();
     ensureAudio();
     if (state.mode === 'playing' && !state.paused) return;
     if (state.mode === 'over' && performance.now() - state.overAt < 550) return;
@@ -687,7 +688,7 @@
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const v = Number(btn.dataset.speed);
-          if ([1, 1.25, 1.5].includes(v)) {
+          if ([1.5, 2, 2.5].includes(v)) {
             settings.speed = v;
             saveSettings();
             renderSettingsUI();
@@ -707,6 +708,8 @@
     }
     if (els.settingsDoneBtn) {
       els.settingsDoneBtn.addEventListener('click', (e) => {
+        if (typeof saveSettings === "function") saveSettings();
+        if (typeof renderSettingsUI === "function") renderSettingsUI();
         e.stopPropagation();
         closeSettings();
       });
@@ -1258,46 +1261,88 @@
     startGame();
   });
 
-  function showReviveOffer() {
-    const reviveBtn = document.getElementById('reviveBtn');
-    if (!reviveBtn) return;
-    if (window.bridge && window.bridge.advertisement && typeof window.bridge.advertisement.isRewardedSupported === 'function') {
-      try {
-        if (window.bridge.advertisement.isRewardedSupported()) {
-          reviveBtn.style.display = 'inline-flex';
-          reviveBtn.onclick = (e) => {
-            e.stopPropagation();
-            reviveBtn.disabled = true;
-            reviveBtn.textContent = 'Loading ad...';
-            window.bridge.advertisement.showRewarded().then((res) => {
-              reviveBtn.disabled = false;
-              reviveBtn.textContent = 'Watch Ad to Continue';
-              if (res && (res.success || res === true)) {
-                state.mode = 'playing';
-                state.paused = false;
-                state.player.crashed = false;
-                state.player.x = W / 2;
-                state.player.targetX = W / 2;
-                state.traffic.length = 0;
-                state.spawnTimer = 1.2;
-                state.shake = 0;
-                els.overOverlay.classList.add('hidden');
-                els.overTimer && clearTimeout(els.overTimer);
-                reviveBtn.style.display = 'none';
-                lastTs = 0;
-              } else {
-                reviveBtn.style.display = 'none';
-              }
-            }).catch(() => {
-              reviveBtn.disabled = false;
-              reviveBtn.textContent = 'Watch Ad to Continue';
-            });
-          };
-        }
-      } catch (_) {}
-    }
+  const BANK_KEY = 'dashdot_supercar2d_coinbank_v1';
+  let coinBank = 0;
+  let reviveUsedThisRun = false;
+
+  function loadBank() {
+    try {
+      const v = parseInt(localStorage.getItem(BANK_KEY) || '0', 10);
+      coinBank = Number.isFinite(v) && v >= 0 ? v : 0;
+    } catch (_) { coinBank = 0; }
+    renderBankUI();
   }
 
+  function saveBank() {
+    try { localStorage.setItem(BANK_KEY, String(coinBank)); } catch (_) {}
+    if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
+      Promise.resolve(window.bridge.storage.set(BANK_KEY, coinBank)).catch(() => {});
+    }
+    renderBankUI();
+  }
+
+  function renderBankUI() {
+    const bankEl = document.getElementById('coinBankVal');
+    if (bankEl) bankEl.textContent = String(coinBank);
+  }
+
+  // Credit newly earned run coins into CoinBank once per coin
+  let trackedRunCoins = 0;
+  function syncBankWithRunCoins() {
+    const cur = (state && typeof state.coinsEarned === 'number') ? state.coinsEarned : 0;
+    if (cur < trackedRunCoins) {
+      trackedRunCoins = cur;
+      reviveUsedThisRun = false;
+    } else if (cur > trackedRunCoins) {
+      coinBank += (cur - trackedRunCoins);
+      trackedRunCoins = cur;
+      saveBank();
+    }
+    renderBankUI();
+  }
+
+  const origUpdateCoinUI = typeof updateCoinUI === 'function' ? updateCoinUI : null;
+  if (origUpdateCoinUI) {
+    updateCoinUI = function() {
+      origUpdateCoinUI();
+      syncBankWithRunCoins();
+    };
+  }
+
+// COINBANK_FINAL_SYNC
+
+  const resetBestBtn = document.getElementById('resetBestBtn') || els.resetBestBtn;
+  if (resetBestBtn) {
+    resetBestBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+      best = 0;
+      if (typeof saveBest === 'function') saveBest(0);
+      if (typeof updateBestUI === 'function') updateBestUI();
+      try {
+        localStorage.removeItem('dashdot_supercar2d_best');
+        localStorage.removeItem('dashdot_supercar2d_best_coin');
+        localStorage.setItem('supercar2d_best_coin_v1', '0');
+      } catch (_) {}
+      if (typeof v15BestCoins !== 'undefined') v15BestCoins = 0;
+      if (typeof v15SyncBestCoinUI === 'function') v15SyncBestCoinUI();
+      const bestEl = document.getElementById('best') || document.getElementById('bestScore');
+      if (bestEl) bestEl.textContent = '0';
+      const bestCoinEl = document.getElementById('bestCoins') || document.getElementById('bestCoin');
+      if (bestCoinEl) bestCoinEl.textContent = '0';
+      resetBestBtn.textContent = 'Best Reset ✓';
+      setTimeout(() => { if (resetBestBtn) resetBestBtn.textContent = 'Reset Best Score'; }, 1400);
+      if (typeof renderBankUI === 'function') renderBankUI();
+    }, true);
+  }
+
+  function showReviveOffer() {
+    const reviveBtn = document.getElementById("reviveBtn");
+    if (reviveBtn) { reviveBtn.style.display = "none"; reviveBtn.hidden = true; }
+  }
+
+  loadBank();
   els.restartBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     startGame();
@@ -1488,4 +1533,346 @@
   }
 
   startApp();
+})();
+
+// PLAY_OTHER_GAMES_LINK
+(() => {
+  const URL = 'https://dashdot.ownowl.app/games.html';
+
+  function hideRevive() {
+    const b = document.getElementById('reviveBtn');
+    if (b) { b.style.display = 'none'; b.hidden = true; }
+  }
+
+  function goOtherGames(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+    }
+    try {
+      if (window.top && window.top !== window) {
+        window.top.location.href = URL;
+        return;
+      }
+    } catch (_) {}
+    window.location.assign(URL);
+  }
+
+  function bindBtn() {
+    const btn = document.getElementById('playOtherGamesBtn');
+    if (btn && !btn.dataset.capBound) {
+      btn.dataset.capBound = '1';
+      for (const ev of ['pointerdown', 'touchstart', 'mousedown', 'click']) {
+        btn.addEventListener(ev, goOtherGames, true);
+      }
+    }
+  }
+
+  // Fallback capture guard on document in case inner elements are hit
+  for (const ev of ['pointerdown', 'touchstart', 'mousedown', 'click']) {
+    document.addEventListener(ev, (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('#playOtherGamesBtn') : null;
+      if (!target) return;
+      goOtherGames(e);
+    }, true);
+  }
+
+  hideRevive();
+  bindBtn();
+  setInterval(() => { hideRevive(); bindBtn(); }, 500);
+})();
+
+// SPEED_TIERS_15_2_25
+(() => {
+  const ALLOWED = [1.5, 2, 2.5];
+  function applySpeed(val) {
+    const num = Number(val);
+    const chosen = ALLOWED.includes(num) ? num : 1.5;
+    try { localStorage.setItem('dashdot_supercar2d_speed', String(chosen)); } catch (_) {}
+    if (typeof state !== 'undefined' && state) {
+      state.speed = chosen;
+      state.speedMultiplier = chosen;
+    }
+    if (typeof speedMultiplier !== 'undefined') {
+      try { speedMultiplier = chosen; } catch (_) {}
+    }
+    const seg = document.getElementById('speedSeg');
+    if (seg) {
+      seg.querySelectorAll('[data-speed]').forEach((btn) => {
+        const v = Number(btn.getAttribute('data-speed'));
+        btn.classList.toggle('active', v === chosen);
+      });
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('#speedSeg [data-speed]') : null;
+    if (!btn) return;
+    applySpeed(btn.getAttribute('data-speed'));
+  }, true);
+
+  let saved = 1.5;
+  try {
+    const raw = parseFloat(localStorage.getItem('dashdot_supercar2d_speed') || '1.5');
+    if (ALLOWED.includes(raw)) saved = raw;
+  } catch (_) {}
+  applySpeed(saved);
+})();
+
+
+// SPEED_DEFAULTS_15_2_25
+(() => {
+  const ALLOWED = [1.5, 2, 2.5];
+  if (typeof settings !== 'undefined' && settings) {
+    if (!ALLOWED.includes(Number(settings.speed))) {
+      settings.speed = 1.5;
+      if (typeof saveSettings === 'function') saveSettings();
+    }
+    if (typeof renderSettingsUI === 'function') renderSettingsUI();
+  }
+})();
+
+// ENGINE_MP3_FADE_V6
+(() => {
+  const START_DELAY_MS = 2500; // ~2.5s clear window for coin sound on start/replay
+  const FADE_IN_MS = 1400;     // smooth fade-in after delay
+  const DUCK_HOLD_MS = 650;    // keep MP3 low while coin chime finishes
+
+  const tracks = {
+    '1.5': new Audio('audio/speed_1_5.mp3'),
+    '2.0': new Audio('audio/speed_2_0.mp3'),
+    '2.5': new Audio('audio/speed_2_5.mp3')
+  };
+
+  for (const key of Object.keys(tracks)) {
+    const a = tracks[key];
+    a.loop = true;
+    a.preload = 'auto';
+    a.volume = 0;
+  }
+
+  let activeTier = null;
+  let unlocked = false;
+  let runStartMs = 0;
+  let wasPlaying = false;
+  let duckUntil = 0;
+  let crashMuteUntil = 0;
+  let lastCoinsSeen = 0;
+  let lastCrashedSeen = false;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let sfxCtx = null;
+
+  function ensureSfxCtx() {
+    if (!AudioCtx) return null;
+    try {
+      if (!sfxCtx) sfxCtx = new AudioCtx();
+      if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+      return sfxCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function playCoinChime() {
+    for (const fn of ['playCoinSound', 'sfxCoin', 'coinSound']) {
+      if (typeof window[fn] === 'function') {
+        try { window[fn](); return; } catch (_) {}
+      }
+    }
+    const c = ensureSfxCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(1040, now);
+    o.frequency.exponentialRampToValueAtTime(1560, now + 0.12);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.55, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(now);
+    o.stop(now + 0.27);
+  }
+
+  function playCrashBoom() {
+    for (const fn of ['playCrashSound', 'sfxCrash', 'crashSound']) {
+      if (typeof window[fn] === 'function') {
+        try { window[fn](); return; } catch (_) {}
+      }
+    }
+    const c = ensureSfxCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(175, now);
+    o.frequency.exponentialRampToValueAtTime(34, now + 0.36);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.7, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(now);
+    o.stop(now + 0.42);
+  }
+
+  function currentTier() {
+    let spd = 1.5;
+    if (typeof settings !== 'undefined' && settings && Number(settings.speed)) {
+      spd = Number(settings.speed);
+    } else if (typeof state !== 'undefined' && state && Number(state.speedMultiplier)) {
+      spd = Number(state.speedMultiplier);
+    }
+    if (spd >= 2.4) return '2.5';
+    if (spd >= 1.9) return '2.0';
+    return '1.5';
+  }
+
+  function isCrashScreenOpen() {
+    const over = document.getElementById('overOverlay');
+    return !!(over && !over.classList.contains('hidden'));
+  }
+
+  function isPlayingNow() {
+    if (performance.now() < crashMuteUntil) return false;
+    if (isCrashScreenOpen()) return false;
+    for (const id of ['pauseOverlay', 'overOverlay', 'settingsOverlay']) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) return false;
+    }
+    if (document.hidden) return false;
+    if (typeof state !== 'undefined' && state) {
+      if (state.mode && state.mode !== 'playing') return false;
+      if (state.paused) return false;
+      if (state.player && state.player.crashed) return false;
+    }
+    return true;
+  }
+
+  function stopAll() {
+    for (const key of Object.keys(tracks)) {
+      try {
+        tracks[key].pause();
+        tracks[key].currentTime = 0;
+        tracks[key].volume = 0;
+      } catch (_) {}
+    }
+    activeTier = null;
+  }
+
+  function triggerCoinDuck() {
+    duckUntil = performance.now() + DUCK_HOLD_MS;
+    playCoinChime();
+  }
+
+  function triggerCrashMute() {
+    crashMuteUntil = performance.now() + 1000;
+    wasPlaying = false;
+    stopAll();
+    playCrashBoom();
+  }
+
+  if (typeof addCoins === 'function' && !addCoins._fadeWrapped) {
+    const origAddCoins = addCoins;
+    addCoins = function(n) {
+      const res = origAddCoins.apply(this, arguments);
+      if ((Number(n) || 0) > 0) triggerCoinDuck();
+      return res;
+    };
+    addCoins._fadeWrapped = true;
+  }
+
+  function computeTargetVolume(tier, nowMs) {
+    const maxVol = tier === '2.5' ? 0.72 : 0.60;
+    const elapsed = nowMs - runStartMs;
+    if (elapsed < START_DELAY_MS) return 0;
+    const fadeProgress = Math.min(1, (elapsed - START_DELAY_MS) / FADE_IN_MS);
+    let vol = maxVol * fadeProgress;
+    if (nowMs < duckUntil) {
+      vol = Math.min(vol, 0.08);
+    }
+    return Math.max(0, Math.min(1, vol));
+  }
+
+  function syncAudio() {
+    const nowMs = performance.now();
+    const crashedNow = isCrashScreenOpen() ||
+      (typeof state !== 'undefined' && state && state.player && state.player.crashed);
+
+    if (crashedNow && !lastCrashedSeen) {
+      lastCrashedSeen = true;
+      triggerCrashMute();
+      return;
+    }
+    if (!crashedNow) {
+      lastCrashedSeen = false;
+    }
+
+    if (typeof state !== 'undefined' && state && typeof state.coinsEarned === 'number') {
+      if (state.coinsEarned > lastCoinsSeen) {
+        lastCoinsSeen = state.coinsEarned;
+        triggerCoinDuck();
+      } else if (state.coinsEarned < lastCoinsSeen) {
+        lastCoinsSeen = state.coinsEarned;
+      }
+    }
+
+    const playing = isPlayingNow();
+    if (!unlocked || !playing) {
+      wasPlaying = false;
+      stopAll();
+      return;
+    }
+
+    if (!wasPlaying) {
+      wasPlaying = true;
+      runStartMs = nowMs;
+      stopAll();
+    }
+
+    const tier = currentTier();
+    const targetVol = computeTargetVolume(tier, nowMs);
+
+    if (activeTier !== tier) {
+      for (const k of Object.keys(tracks)) {
+        if (k !== tier) {
+          try { tracks[k].pause(); tracks[k].currentTime = 0; tracks[k].volume = 0; } catch (_) {}
+        }
+      }
+      activeTier = tier;
+      const a = tracks[tier];
+      a.currentTime = 0;
+      a.volume = targetVol;
+      if (targetVol > 0) a.play().catch(() => {});
+    } else {
+      const a = tracks[tier];
+      if (!a) return;
+      // Smooth step toward targetVol so fade-in and ducking never click
+      const step = nowMs < duckUntil ? 0.35 : 0.09;
+      a.volume += (targetVol - a.volume) * step;
+      if (a.volume < 0.005) a.volume = 0;
+      if (targetVol > 0 && a.paused) {
+        a.play().catch(() => {});
+      } else if (targetVol === 0 && a.volume === 0 && !a.paused) {
+        a.pause();
+      }
+    }
+  }
+
+  function unlock() {
+    unlocked = true;
+    ensureSfxCtx();
+    syncAudio();
+  }
+
+  for (const ev of ['pointerdown', 'touchstart', 'keydown', 'click']) {
+    window.addEventListener(ev, unlock, { passive: true });
+  }
+  document.addEventListener('visibilitychange', syncAudio);
+  setInterval(syncAudio, 60);
 })();

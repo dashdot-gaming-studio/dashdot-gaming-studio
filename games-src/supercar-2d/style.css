@@ -606,3 +606,63 @@ html, body, #game {
   font-size: 11px;
   letter-spacing: 0.3px;
 }
+
+
+#reviveBtn { display: none !important; }
+#playOtherGamesBtn { margin-top: 8px; }
+
+/* PLAY_AGAIN_COLOR_CTA */
+#restartBtn {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(196, 181, 253, 0.55) !important;
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  transform: translateY(0);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+#restartBtn:hover,
+#restartBtn:focus-visible {
+  filter: brightness(1.08);
+  box-shadow: 0 14px 32px rgba(124, 58, 237, 0.6) !important;
+}
+#restartBtn:active {
+  transform: scale(0.97) !important;
+}
+
+/* SPEED_SEG_UI_FIX */
+#speedSeg {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+#speedSeg button,
+#speedSeg .seg-btn,
+#speedSeg .speed-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: 9px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #e5e7eb !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+#speedSeg button.active,
+#speedSeg button[aria-pressed="true"],
+#speedSeg .seg-btn.active,
+#speedSeg .speed-btn.active {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
+  border-color: rgba(196, 181, 253, 0.7) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4) !important;
+}
