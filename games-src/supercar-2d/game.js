@@ -1690,6 +1690,17 @@
     a.volume = 0;
   }
 
+  window.__supercarEngineTracks = tracks;
+  window.__supercarStopEngineTracks = function() {
+    for (const key of Object.keys(tracks)) {
+      try {
+        tracks[key].pause();
+        tracks[key].muted = true;
+        tracks[key].volume = 0;
+      } catch (_) {}
+    }
+    activeTier = null;
+  };
   let activeTier = null;
   let unlocked = false;
   let runStartMs = 0;
@@ -1812,6 +1823,11 @@
         tracks[key].pause();
         tracks[key].currentTime = 0;
         tracks[key].volume = 0;
+        tracks[key].muted = Boolean(
+          (typeof platformMuted !== 'undefined' && platformMuted) ||
+          (typeof adPausedGame !== 'undefined' && adPausedGame) ||
+          document.hidden
+        );
       } catch (_) {}
     }
     activeTier = null;
@@ -1852,6 +1868,14 @@
   }
 
   function syncAudio() {
+    const blockedByBridge = (typeof platformMuted !== 'undefined' && platformMuted)
+      || (typeof adPausedGame !== 'undefined' && adPausedGame)
+      || document.hidden;
+    if (blockedByBridge) {
+      wasPlaying = false;
+      stopAll();
+      return;
+    }
     const nowMs = performance.now();
     const crashedNow = isCrashScreenOpen() ||
       (typeof state !== 'undefined' && state && state.player && state.player.crashed);
@@ -1948,6 +1972,14 @@
 
   function allAudioEls() {
     const set = new Set([...trackedAudio, ...document.querySelectorAll('audio')]);
+    try {
+      const et = window.__supercarEngineTracks;
+      if (et && typeof et === 'object') {
+        for (const k of Object.keys(et)) {
+          if (et[k]) set.add(et[k]);
+        }
+      }
+    } catch (_) {}
     for (const k of Object.keys(window)) {
       try {
         const v = window[k];
