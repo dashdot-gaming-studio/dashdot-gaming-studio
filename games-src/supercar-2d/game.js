@@ -30,9 +30,28 @@
   };
 
   const BEST_KEY = 'dashdot_supercar2d_best';
+  const COINS_KEY = 'dashdot_supercar2d_coins';
 
   function loadBest() {
     return memoryStore.best;
+  }
+  function loadCoins() { return memoryStore.coins; }
+  function saveCoins(v) {
+    memoryStore.coins = v;
+    try {
+      if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
+        window.bridge.storage.set(COINS_KEY, v).catch(() => {});
+      }
+    } catch (_) {}
+  }
+  function addCoins(n) {
+    coins += n;
+    saveCoins(coins);
+    updateCoinUI();
+  }
+  function updateCoinUI() {
+    const el = document.getElementById('coins');
+    if (el) el.textContent = String(coins);
   }
   function saveBest(v) {
     memoryStore.best = v;
@@ -45,8 +64,11 @@
 
   const memoryStore = {
     best: 0,
+    coins: 0,
     settings: { presetIndex: 0, lightOff: false, speed: 1 }
   };
+  let coins = 0;
+  const MILESTONES = [50, 100, 200, 300, 500];
 
   let best = loadBest();
 
@@ -87,6 +109,8 @@
     distance: 0,
     score: 0,
     shownScore: -1,
+    coinsEarned: 0,
+    milestoneHit: {},
     speed: 0,
     roadOffset: 0,
     shake: 0,
@@ -226,6 +250,8 @@
     state.distance = 0;
     state.score = 0;
     state.shownScore = -1;
+    state.coinsEarned = 0;
+    state.milestoneHit = {};
     state.speed = 250 * settings.speed;
     state.spawnTimer = 0.55;
     state.laneCooldown = [0, 0, 0];
@@ -311,6 +337,10 @@
       best = state.score;
       saveBest(best);
     }
+    const earned = state.coinsEarned || 0;
+    let bonus = 0;
+    for (const m of MILESTONES) { if (state.score >= m && !state.milestoneHit[m]) { bonus += 10; state.milestoneHit[m] = true; } }
+    if (earned + bonus > 0) addCoins(earned + bonus);
     updateBestUI();
 
     state.overTimer = setTimeout(() => {
@@ -318,6 +348,7 @@
       els.finalScore.textContent = String(state.score);
       els.bestOver.textContent = String(best);
       els.overOverlay.classList.remove('hidden');
+      showReviveOffer();
     }, 520);
 
     if (navigator.vibrate) {
@@ -517,6 +548,8 @@
 
     state.distance += state.speed * dt;
     state.score = Math.floor(state.distance / 24);
+    const newCoins = Math.floor(state.distance / 480);
+    if (newCoins > state.coinsEarned) { state.coinsEarned = newCoins; }
 
     if (state.score !== state.shownScore) {
       state.shownScore = state.score;
@@ -980,6 +1013,46 @@
     startGame();
   });
 
+  function showReviveOffer() {
+    const reviveBtn = document.getElementById('reviveBtn');
+    if (!reviveBtn) return;
+    if (window.bridge && window.bridge.advertisement && typeof window.bridge.advertisement.isRewardedSupported === 'function') {
+      try {
+        if (window.bridge.advertisement.isRewardedSupported()) {
+          reviveBtn.style.display = 'inline-flex';
+          reviveBtn.onclick = (e) => {
+            e.stopPropagation();
+            reviveBtn.disabled = true;
+            reviveBtn.textContent = 'Loading ad...';
+            window.bridge.advertisement.showRewarded().then((res) => {
+              reviveBtn.disabled = false;
+              reviveBtn.textContent = 'Watch Ad to Continue';
+              if (res && (res.success || res === true)) {
+                state.mode = 'playing';
+                state.paused = false;
+                state.player.crashed = false;
+                state.player.x = W / 2;
+                state.player.targetX = W / 2;
+                state.traffic.length = 0;
+                state.spawnTimer = 1.2;
+                state.shake = 0;
+                els.overOverlay.classList.add('hidden');
+                els.overTimer && clearTimeout(els.overTimer);
+                reviveBtn.style.display = 'none';
+                lastTs = 0;
+              } else {
+                reviveBtn.style.display = 'none';
+              }
+            }).catch(() => {
+              reviveBtn.disabled = false;
+              reviveBtn.textContent = 'Watch Ad to Continue';
+            });
+          };
+        }
+      } catch (_) {}
+    }
+  }
+
   els.restartBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     startGame();
@@ -1120,6 +1193,7 @@
   }
 
   // ---------- Init ----------
+  coins = loadCoins();
   let bridgeGameReadySent = false;
 
   async function initBridge() {
@@ -1130,12 +1204,13 @@
 
         if (window.bridge.storage && typeof window.bridge.storage.get === 'function') {
           try {
-            const data = await window.bridge.storage.get([BEST_KEY, SETTINGS_KEY]);
+            const data = await window.bridge.storage.get([BEST_KEY, SETTINGS_KEY, COINS_KEY]);
             if (Array.isArray(data)) {
               if (data[0] !== null && data[0] !== undefined) {
                 const b = parseInt(data[0], 10);
                 if (isFinite(b) && b > 0) best = b;
               }
+              if (data[2] !== null && data[2] !== undefined) { const c = parseInt(data[2], 10); if (isFinite(c) && c > 0) { coins = c; updateCoinUI(); } }
               if (data[1] !== null && data[1] !== undefined) {
                 const parsed = typeof data[1] === 'string' ? JSON.parse(data[1]) : data[1];
                 if (parsed && typeof parsed === 'object') {
@@ -1160,6 +1235,7 @@
     setupAdListeners();
     setupPlatformAudioListeners();
     updateBestUI();
+    updateCoinUI();
     updatePauseBtn();
     buildSettingsUI();
     resize();
