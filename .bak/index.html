@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>SuperCar 2D — DashDot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" aria-label="SuperCar 2D game canvas"></canvas>
+
+  <div class="hud">
+    <div class="hud-brand" aria-label="DashDot Games">
+      <span class="brand-dash">DashDot</span><span class="brand-games">Games</span>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-stat">
+        <span>SCORE</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-stat">
+        <span>BEST</span>
+        <strong id="best">0</strong>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-stat">
+        <span>🪙 COINS</span>
+        <strong id="coins">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <button id="pauseBtn" class="icon-btn pause-btn" type="button" aria-label="Pause" style="display:none">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1.2"/>
+      <rect x="14" y="5" width="4" height="14" rx="1.2"/>
+    </svg>
+  </button>
+
+  <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <div class="brand-line">Made by <span>DashDot</span> Gaming Studio</div>
+      <h1>SuperCar <span>2D</span></h1>
+      <div class="hints">
+        <span>Drag to steer</span>
+      </div>
+      <button id="startBtn" class="btn" type="button">Tap to Start</button>
+      <div class="best-line">Best: <strong id="bestStart">0</strong></div>
+    </div>
+  </div>
+
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="card">
+      <div class="brand-line">Made by <span>DashDot</span> Gaming Studio</div>
+      <h1>Paused</h1>
+      <p class="pause-score">Score: <strong id="pauseScore">0</strong></p>
+      <div class="pause-actions">
+        <button id="resumeBtn" class="btn" type="button">Resume</button>
+        <button id="pauseRestartBtn" class="btn btn-ghost-dark" type="button">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overOverlay" class="overlay hidden">
+    <div class="card">
+      <div class="brand-line">Made by <span>DashDot</span> Gaming Studio</div>
+      <h1>Crash!</h1>
+      <div class="score-big" id="finalScore">0</div>
+      <p>Best: <strong id="bestOver">0</strong></p>
+      <button id="reviveBtn" class="btn" type="button" style="display:none">Watch Ad to Continue</button>
+      <button id="restartBtn" class="btn btn-ghost-dark" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="card settings-card">
+      <div class="brand-line">Made by <span>DashDot</span> Gaming Studio</div>
+      <h1>Settings</h1>
+
+      <div class="setting-group">
+        <div class="setting-label">Car color</div>
+        <div class="swatch-row" id="colorSwatches"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Lights</div>
+          <div class="setting-sub">Headlight &amp; glow effect</div>
+        </div>
+        <button id="lightToggle" class="toggle-btn on" type="button" aria-pressed="true">ON</button>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Speed</div>
+        <div class="seg-row" id="speedSeg">
+          <button data-speed="1" type="button">1×</button>
+          <button data-speed="1.25" type="button">1.25×</button>
+          <button data-speed="1.5" type="button">1.5×</button>
+        </div>
+      </div>
+
+      <button id="resetBestBtn" class="btn btn-ghost-dark" type="button">Reset Best Score</button>
+      <button id="settingsDoneBtn" class="btn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

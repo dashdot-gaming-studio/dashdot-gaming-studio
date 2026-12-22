@@ -537,3 +537,72 @@ canvas {
 
 .settings-card .btn { margin-top: 10px; }
 .settings-card .btn-ghost-dark { margin-top: 2px; }
+
+
+/* V14_CLEAN_STYLE */
+html, body, #game {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #0a0a12 !important;
+  display: block !important;
+}
+#game { touch-action: none; }
+.km-banner, .boost-badge { pointer-events: none !important; }
+.hud-stat.coin-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #fde047;
+}
+.km-banner {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.94);
+  color: #052e16;
+  font-weight: 800;
+  font-size: 15px;
+  z-index: 40;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.km-banner.hidden { display: none; }
+
+/* V15_HUD_BELOW_BEST */
+.hud-sub-coin {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fde047;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hud-sub-coin .coin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #facc15;
+  display: inline-block;
+}
+
+/* V15_BEST_COIN_CSS */
+.hud-sub-coin.best-coin-box {
+  margin-top: 4px;
+  padding-top: 4px;
+  color: #f59e0b;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}

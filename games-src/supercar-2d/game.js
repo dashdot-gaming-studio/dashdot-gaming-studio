@@ -218,6 +218,248 @@
     roadGrad.addColorStop(1, '#0a0a12');
   }
 
+
+  // V14_CLEAN_HOOK
+  const v14Coins = [];
+  const v14Borders = [];
+  let v14CoinTimer = 0;
+  let v14LastKm = 0;
+  let v14BannerTimer = 0;
+  let v14AudioCtx = null;
+
+  function v14CoinSfx() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!v14AudioCtx) v14AudioCtx = new AC();
+      if (v14AudioCtx.state === 'suspended') v14AudioCtx.resume().catch(() => {});
+      const t = v14AudioCtx.currentTime;
+      const osc = v14AudioCtx.createOscillator();
+      const g = v14AudioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(920, t);
+      osc.frequency.exponentialRampToValueAtTime(1480, t + 0.08);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.connect(g);
+      g.connect(v14AudioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.15);
+    } catch (_) {}
+  }
+
+  function v14ShowKmBanner(km) {
+    const el = document.getElementById('kmBanner');
+    if (!el) return;
+    el.textContent = '🏁 ' + km + ' KM CLEAR! +25 COINS';
+    el.classList.remove('hidden');
+    v14BannerTimer = 2.2;
+  }
+
+  function v14DrawZebra(y) {
+    if (typeof roadX === 'undefined' || typeof roadW === 'undefined') return;
+    const sq = 18;
+    const cols = Math.max(4, Math.ceil(roadW / sq));
+    const cellW = roadW / cols;
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < cols; c++) {
+        ctx.fillStyle = ((r + c) % 2 === 0) ? '#f8fafc' : '#0f172a';
+        ctx.fillRect(roadX + c * cellW, y + r * sq, cellW + 0.5, sq + 0.5);
+      }
+    }
+  }
+
+
+  // V15_RUN_COIN_RULES: no auto coin, reset on crash/start, road pickup + 1km border only
+  let v15RunCoins = 0;
+  function v15SetCoins(val) {
+    v15RunCoins = Math.max(0, Math.floor(val));
+    const el = document.getElementById('coins');
+    if (el) el.textContent = String(v15RunCoins);
+    try { localStorage.setItem('supercar2d_run_coins', String(v15RunCoins)); } catch (_) {}
+  }
+  function v15AddCoins(delta) {
+    v15SetCoins(v15RunCoins + delta);
+  }
+  function v15ResetCoins() {
+    v15SetCoins(0);
+    if (typeof v14Coins !== 'undefined') v14Coins.length = 0;
+    if (typeof v14Borders !== 'undefined') v14Borders.length = 0;
+    if (typeof v14LastKm !== 'undefined') v14LastKm = 0;
+  }
+
+  // Override addCoins if global/local helper exists by hooking crash/start events
+  window.addEventListener('pointerdown', function() {
+    if (typeof state !== 'undefined' && state.mode === 'menu' && v15RunCoins !== 0) {
+      v15ResetCoins();
+    }
+  }, { passive: true });
+
+  const __v15OrigCrash = typeof onCrash === 'function' ? onCrash : null;
+  if (__v15OrigCrash) {
+    onCrash = function() {
+      const res = __v15OrigCrash.apply(this, arguments);
+      v15ResetCoins();
+      return res;
+    };
+  }
+
+  // Watch mode transitions to gameOver / menu so every crash resets coins
+  let v15PrevMode = null;
+  setInterval(function() {
+    if (typeof state === 'undefined') return;
+    if (state.mode !== v15PrevMode) {
+      if (state.mode === 'gameover' || state.mode === 'menu') {
+        v15ResetCoins();
+      }
+      v15PrevMode = state.mode;
+    }
+    const el = document.getElementById('coins');
+    if (el && el.textContent !== String(v15RunCoins)) {
+      el.textContent = String(v15RunCoins);
+    }
+  }, 120);
+
+
+  // V15_BEST_COIN_AND_3X: every coin = 3, BEST COIN persistence, reset on crash/new run
+  const V15_BEST_COIN_KEY = 'supercar2d_best_coin_v1';
+  let v15BestCoins = 0;
+  try {
+    v15BestCoins = Math.max(0, parseInt(localStorage.getItem(V15_BEST_COIN_KEY) || '0', 10) || 0);
+  } catch (_) {}
+
+  function v15SyncBestCoinUI() {
+    const el = document.getElementById('bestCoins');
+    if (el) el.textContent = String(v15BestCoins);
+  }
+  v15SyncBestCoinUI();
+
+  const __v15SetCoinsPrev = typeof v15SetCoins === 'function' ? v15SetCoins : null;
+  v15SetCoins = function(val) {
+    const clean = Math.max(0, Math.floor(val));
+    if (clean > v15BestCoins) {
+      v15BestCoins = clean;
+      try { localStorage.setItem(V15_BEST_COIN_KEY, String(v15BestCoins)); } catch (_) {}
+    }
+    if (__v15SetCoinsPrev) __v15SetCoinsPrev(clean);
+    const el = document.getElementById('coins');
+    if (el) el.textContent = String(clean);
+    v15SyncBestCoinUI();
+  };
+
+  // Hook restart / start buttons so new run always resets current COINS to 0
+  ['startBtn', 'restartBtn', 'playAgainBtn'].forEach(function(id) {
+    const btn = document.getElementById(id);
+    if (btn && !btn.dataset.v15ResetBound) {
+      btn.dataset.v15ResetBound = '1';
+      btn.addEventListener('click', function() {
+        if (typeof v15ResetCoins === 'function') v15ResetCoins();
+        v15SyncBestCoinUI();
+      });
+    }
+  });
+
+  function v14StepAndDraw(dt) {
+    const safeDt = Math.min(dt || 0.016, 0.05);
+    if (typeof state === 'undefined' || typeof roadX === 'undefined' || typeof roadW === 'undefined') return;
+
+    if (state.mode === 'menu') {
+      v14LastKm = 0;
+      v14Borders.length = 0;
+      v14Coins.length = 0;
+      return;
+    }
+
+    const playing = (state.mode === 'playing' && !state.paused);
+    const speedPx = state.speed || 260;
+
+    // Anti-jam spacing between cars in same/adjacent lane
+    if (playing && Array.isArray(state.traffic)) {
+      for (let i = 0; i < state.traffic.length; i++) {
+        for (let j = i + 1; j < state.traffic.length; j++) {
+          const a = state.traffic[i];
+          const b = state.traffic[j];
+          if (Math.abs(a.x - b.x) < 60 && Math.abs(a.y - b.y) < 185) {
+            b.y = Math.min(a.y, b.y) - 195;
+          }
+        }
+      }
+    }
+
+    // 1km zebra winning border
+    const distMeters = Math.floor((state.distance || 0) / 24);
+    const kmReached = Math.floor(distMeters / 1000);
+    if (playing && kmReached > v14LastKm) {
+      v14LastKm = kmReached;
+      v14Borders.push({ y: -40, km: kmReached, awarded: false });
+    }
+
+    // Spawn coins on road
+    if (playing) {
+      v14CoinTimer += safeDt;
+      if (v14CoinTimer >= 0.78) {
+        v14CoinTimer = 0;
+        const lanes = [0.18, 0.5, 0.82];
+        const cx = roadX + roadW * lanes[Math.floor(Math.random() * lanes.length)];
+        const blocked = Array.isArray(state.traffic) && state.traffic.some(t => Math.abs(t.x - cx) < 46 && t.y < 120);
+        if (!blocked) v14Coins.push({ x: cx, y: -28, r: 15 });
+      }
+    }
+
+    const px = state.player ? state.player.x : (W / 2);
+    const py = state.player ? state.player.y : (H * 0.78);
+
+    for (let i = v14Borders.length - 1; i >= 0; i--) {
+      const b = v14Borders[i];
+      if (playing) b.y += speedPx * safeDt;
+      v14DrawZebra(b.y);
+      if (!b.awarded && b.y >= py - 24) {
+        b.awarded = true;
+        v15AddCoins(3);
+        v14CoinSfx();
+        v14ShowKmBanner(b.km);
+      }
+      if (b.y > H + 90) v14Borders.splice(i, 1);
+    }
+
+    for (let i = v14Coins.length - 1; i >= 0; i--) {
+      const c = v14Coins[i];
+      if (playing) c.y += speedPx * safeDt;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#fef9c3';
+      ctx.stroke();
+      ctx.fillStyle = '#713f12';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('C', c.x, c.y + 0.5);
+      ctx.restore();
+
+      if (Math.hypot(c.x - px, c.y - py) < c.r + 32) {
+        v14Coins.splice(i, 1);
+        v15AddCoins(3);
+        v14CoinSfx();
+      } else if (c.y > H + 60) {
+        v14Coins.splice(i, 1);
+      }
+    }
+
+    if (v14BannerTimer > 0) {
+      v14BannerTimer -= safeDt;
+      if (v14BannerTimer <= 0) {
+        const el = document.getElementById('kmBanner');
+        if (el) el.classList.add('hidden');
+      }
+    }
+  }
+
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = canvas.clientWidth || window.innerWidth || 360;
@@ -578,7 +820,7 @@
     }
     if (state.spawnTimer <= 0) {
       const interval = (0.95 - 0.45 * difficulty) / Math.pow(settings.speed, 0.75);
-      state.spawnTimer = Math.max(0.34, interval + (Math.random() - 0.5) * 0.22);
+      state.spawnTimer = Math.max(0.68, interval * 1.45 + (Math.random() - 0.5) * 0.25);
       spawnTraffic();
     }
 
@@ -913,6 +1155,8 @@
       if (state.paused) {
         lastTs = ts;
         render(dt);
+        v14StepAndDraw(dt);
+
         return;
       }
       update(dt);
@@ -923,6 +1167,7 @@
     }
 
     render(dt);
+    v14StepAndDraw(dt);
   }
 
   // ---------- Input ----------
