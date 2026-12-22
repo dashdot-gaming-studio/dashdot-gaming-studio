@@ -1876,3 +1876,86 @@
   document.addEventListener('visibilitychange', syncAudio);
   setInterval(syncAudio, 60);
 })();
+
+
+// === SuperCar2D_Final Bridge ===
+(() => {
+  const soundBtn = document.getElementById('soundToggle');
+  let userMuted = false;
+  let platformMuted = false;
+  let platformPaused = false;
+
+  function syncSoundUI() {
+    const on = !userMuted;
+    if (soundBtn) {
+      soundBtn.textContent = on ? 'ON' : 'OFF';
+      soundBtn.classList.toggle('on', on);
+      soundBtn.setAttribute('aria-pressed', String(on));
+    }
+  }
+
+  function applyMediaMute() {
+    const muted = Boolean(userMuted || platformMuted || platformPaused);
+    document.querySelectorAll('audio').forEach((el) => {
+      el.muted = muted;
+      if (muted) el.pause();
+    });
+    if (typeof syncAudio === 'function') {
+      try { syncAudio(); } catch (_) {}
+    }
+  }
+
+  function setPlatformMute(muted) {
+    platformMuted = Boolean(muted);
+    applyMediaMute();
+  }
+
+  function setPlatformPause(paused) {
+    platformPaused = Boolean(paused);
+    if (typeof state !== 'undefined' && state) {
+      if (platformPaused && state.mode === 'playing' && !state.paused && typeof pauseGame === 'function') {
+        pauseGame();
+      } else if (platformPaused) {
+        state.paused = true;
+      } else if (!platformPaused && state.mode === 'playing' && state.paused && typeof resumeGame === 'function') {
+        resumeGame();
+      }
+    }
+    applyMediaMute();
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      userMuted = !userMuted;
+      syncSoundUI();
+      applyMediaMute();
+    });
+  }
+
+  const p = window.bridge && window.bridge.platform;
+  if (p && typeof p.on === 'function') {
+    p.on('mute', () => setPlatformMute(true));
+    p.on('unmute', () => setPlatformMute(false));
+    p.on('audio_state_changed', (v) => setPlatformMute(Boolean(v)));
+    p.on('pause_state_changed', (v) => setPlatformPause(Boolean(v)));
+  }
+
+  window.addEventListener('message', (ev) => {
+    const d = ev && ev.data;
+    if (!d) return;
+    const t = typeof d === 'string' ? d : (d.type || d.event || '');
+    if (t === 'mute' || t === 'audio:mute' || d.muted === true) setPlatformMute(true);
+    if (t === 'unmute' || t === 'audio:unmute' || d.muted === false) setPlatformMute(false);
+    if (t === 'pause' || t === 'game:pause' || d.paused === true) setPlatformPause(true);
+    if (t === 'resume' || t === 'game:resume' || d.paused === false) setPlatformPause(false);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    setPlatformMute(document.hidden);
+    setPlatformPause(document.hidden);
+  });
+
+  syncSoundUI();
+  applyMediaMute();
+})();
