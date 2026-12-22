@@ -1057,6 +1057,9 @@
 
     // Background
     ctx.fillStyle = '#000000';
+    if (typeof window.supercarFillOuterBg === 'function') {
+      window.supercarFillOuterBg(ctx, canvas, '#0d0b14');
+    }
     ctx.fillRect(-20, -20, W + 40, H + 40);
 
     // Road
@@ -1176,7 +1179,9 @@
   // ---------- Input ----------
   function setPointerFromEvent(e) {
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
+    const x = (typeof window.supercarScreenToRoadX === 'function')
+      ? window.supercarScreenToRoadX(e.clientX, rect, (typeof roadW === 'number' && roadW > 0) ? roadW : W, (window.devicePixelRatio || 1))
+      : (e.clientX - rect.left);
     state.pointer.x = clamp(x, minX, maxX);
     state.player.targetX = state.pointer.x;
   }
@@ -1924,3 +1929,86 @@
   setInterval(syncAudio, 60);
 })();
 
+
+/* === SuperCar2D_QA_MP3_Fix === */
+(() => {
+  const trackedAudio = new Set();
+  const OrigAudio = window.Audio;
+  if (typeof OrigAudio === 'function' && !OrigAudio.__qaWrapped) {
+    function WrappedAudio(src) {
+      const el = new OrigAudio(src);
+      trackedAudio.add(el);
+      return el;
+    }
+    WrappedAudio.prototype = OrigAudio.prototype;
+    Object.setPrototypeOf(WrappedAudio, OrigAudio);
+    WrappedAudio.__qaWrapped = true;
+    window.Audio = WrappedAudio;
+  }
+
+  function allAudioEls() {
+    const set = new Set([...trackedAudio, ...document.querySelectorAll('audio')]);
+    for (const k of Object.keys(window)) {
+      try {
+        const v = window[k];
+        if (v instanceof HTMLAudioElement) set.add(v);
+      } catch (_) {}
+    }
+    return [...set];
+  }
+
+  let qaMuted = false;
+  let qaPaused = false;
+
+  function syncMp3State() {
+    const shouldStop = qaMuted || qaPaused || document.hidden;
+    for (const a of allAudioEls()) {
+      try {
+        a.muted = shouldStop;
+        if (shouldStop) {
+          a.volume = 0;
+          a.pause();
+        }
+      } catch (_) {}
+    }
+  }
+
+  const p = window.bridge && window.bridge.platform;
+  if (p && typeof p.on === 'function') {
+    p.on('mute', () => { qaMuted = true; syncMp3State(); });
+    p.on('unmute', () => { qaMuted = false; syncMp3State(); });
+    p.on('audio_state_changed', (v) => {
+      qaMuted = (typeof v === 'boolean') ? !v : Boolean(v);
+      syncMp3State();
+    });
+    p.on('pause_state_changed', (isPaused) => {
+      qaPaused = Boolean(isPaused);
+      syncMp3State();
+    });
+  }
+
+  document.addEventListener('visibilitychange', syncMp3State);
+  setInterval(syncMp3State, 400);
+  syncMp3State();
+})();
+
+/* === SuperCar2D_OuterBG_Drag_Fix === */
+(() => {
+  window.supercarFillOuterBg = function(ctx, canvas, color = '#0d0b14') {
+    if (!ctx || !canvas) return;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+  };
+  window.supercarScreenToRoadX = function(clientX, rect, gameWidth, dpr = 1) {
+    const w = (rect && rect.width) || window.innerWidth || 1;
+    const h = (rect && rect.height) || window.innerHeight || 1;
+    const scale = Math.min(w / gameWidth, h / (gameWidth * 1.5));
+    const drawW = gameWidth * scale;
+    const offsetX = (w - drawW) * 0.5;
+    const localX = clientX - ((rect && rect.left) || 0);
+    return ((localX - offsetX) / Math.max(scale, 0.0001)) * (dpr ? 1 : 1);
+  };
+})();
