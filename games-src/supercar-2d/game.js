@@ -1446,6 +1446,32 @@
           platformMuted = false;
           applyPlatformMute();
         });
+        window.bridge.platform.on('pause_state_changed', (isPaused) => {
+          const paused = Boolean(isPaused);
+          if (paused) {
+            if (typeof actx !== 'undefined' && actx && actx.state === 'running') actx.suspend().catch(() => {});
+            if (typeof sfxCtx !== 'undefined' && sfxCtx && sfxCtx.state === 'running') sfxCtx.suspend().catch(() => {});
+            if (typeof state !== 'undefined' && state && state.mode === 'playing' && !state.paused) {
+              adPausedGame = true;
+              state.paused = true;
+              state.keys.left = false;
+              state.keys.right = false;
+              state.pointer.active = false;
+              if (typeof updatePauseBtn === 'function') updatePauseBtn();
+            }
+          } else {
+            if (typeof adPausedGame !== 'undefined' && adPausedGame && typeof state !== 'undefined' && state) {
+              adPausedGame = false;
+              state.paused = false;
+              if (typeof updatePauseBtn === 'function') updatePauseBtn();
+              if (typeof lastTs !== 'undefined') lastTs = 0;
+            }
+            if (!isSoundBlocked()) {
+              if (typeof actx !== 'undefined' && actx && actx.state === 'suspended') actx.resume().catch(() => {});
+              if (typeof sfxCtx !== 'undefined' && sfxCtx && sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+            }
+          }
+        });
         console.log('Platform audio listeners registered');
       }
     } catch (_) {}
@@ -1491,6 +1517,13 @@
       try {
         await window.bridge.initialize();
         console.log('Playgama Bridge initialized');
+        try {
+          const p = window.bridge && window.bridge.platform;
+          if (p && typeof p.isAudioEnabled === 'boolean') {
+            platformMuted = !p.isAudioEnabled;
+            if (typeof applyPlatformMute === 'function') applyPlatformMute();
+          }
+        } catch (_) {}
 
         if (window.bridge.storage && typeof window.bridge.storage.get === 'function') {
           try {
@@ -1664,8 +1697,20 @@
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let sfxCtx = null;
 
+  function isSoundBlocked() {
+    try {
+      if (document.hidden) return true;
+      if (typeof platformMuted !== 'undefined' && platformMuted) return true;
+      if (typeof adPausedGame !== 'undefined' && adPausedGame) return true;
+      if (typeof settings !== 'undefined' && settings && (settings.muted === true || settings.sound === false)) return true;
+      const btn = document.getElementById('soundToggle');
+      if (btn && btn.getAttribute('aria-pressed') === 'false') return true;
+    } catch (_) {}
+    return false;
+  }
+
   function ensureSfxCtx() {
-    if (!AudioCtx) return null;
+    if (!AudioCtx || isSoundBlocked()) return null;
     try {
       if (!sfxCtx) sfxCtx = new AudioCtx();
       if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
@@ -1676,6 +1721,7 @@
   }
 
   function playCoinChime() {
+    if (isSoundBlocked()) return;
     for (const fn of ['playCoinSound', 'sfxCoin', 'coinSound']) {
       if (typeof window[fn] === 'function') {
         try { window[fn](); return; } catch (_) {}
@@ -1699,6 +1745,7 @@
   }
 
   function playCrashBoom() {
+    if (isSoundBlocked()) return;
     for (const fn of ['playCrashSound', 'sfxCrash', 'crashSound']) {
       if (typeof window[fn] === 'function') {
         try { window[fn](); return; } catch (_) {}
@@ -1877,100 +1924,3 @@
   setInterval(syncAudio, 60);
 })();
 
-// === SuperCar2D_Clean_Fix ===
-(() => {
-  const soundBtn = document.getElementById('soundToggle');
-  let userMuted = false;
-  let sysMuted = false;
-  let sysPaused = false;
-
-  function collectAudio() {
-    const set = new Set(document.querySelectorAll('audio'));
-    for (const k of Object.keys(window)) {
-      try {
-        const v = window[k];
-        if (v instanceof HTMLAudioElement) set.add(v);
-        else if (v && typeof v === 'object') {
-          for (const sub of Object.values(v)) {
-            if (sub instanceof HTMLAudioElement) set.add(sub);
-          }
-        }
-      } catch (_) {}
-    }
-    return [...set];
-  }
-
-  function applyAll() {
-    const muted = userMuted || sysMuted || sysPaused;
-    for (const a of collectAudio()) {
-      a.muted = muted;
-      if (muted) {
-        try { a.volume = 0; a.pause(); } catch (_) {}
-      }
-    }
-    if (window.AudioCtx && typeof window.AudioCtx.suspend === 'function') {
-      try { muted ? window.AudioCtx.suspend() : window.AudioCtx.resume(); } catch (_) {}
-    }
-    if (typeof syncAudio === 'function') {
-      try { syncAudio(); } catch (_) {}
-    }
-    if (soundBtn) {
-      const on = !userMuted;
-      soundBtn.textContent = on ? 'ON' : 'OFF';
-      soundBtn.classList.toggle('on', on);
-      soundBtn.setAttribute('aria-pressed', String(on));
-    }
-  }
-
-  function setMute(v) { sysMuted = Boolean(v); applyAll(); }
-  function setPause(v) {
-    sysPaused = Boolean(v);
-    if (typeof state !== 'undefined' && state) {
-      if (sysPaused && state.mode === 'playing' && !state.paused && typeof pauseGame === 'function') {
-        pauseGame();
-      } else if (sysPaused) {
-        state.paused = true;
-      } else if (!sysPaused && state.mode === 'playing' && state.paused && typeof resumeGame === 'function') {
-        resumeGame();
-      }
-    }
-    applyAll();
-  }
-
-  if (soundBtn) {
-    soundBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      userMuted = !userMuted;
-      applyAll();
-    });
-  }
-
-  const p = window.bridge && window.bridge.platform;
-  if (p && typeof p.on === 'function') {
-    p.on('mute', () => setMute(true));
-    p.on('unmute', () => setMute(false));
-    p.on('audio_state_changed', (m) => setMute(Boolean(m)));
-    p.on('pause', () => setPause(true));
-    p.on('resume', () => setPause(false));
-    p.on('pause_state_changed', (ps) => setPause(Boolean(ps)));
-  }
-
-  window.addEventListener('message', (ev) => {
-    const d = ev && ev.data;
-    if (!d) return;
-    const t = typeof d === 'string' ? d : (d.type || d.event || d.name || '');
-    if (/mute/i.test(t) && !/unmute/i.test(t)) setMute(true);
-    if (/unmute/i.test(t)) setMute(false);
-    if (typeof d === 'object' && 'muted' in d) setMute(Boolean(d.muted));
-    if (/pause|blur|hide|suspend/i.test(t)) setPause(true);
-    if (/resume|focus|show|play/i.test(t)) setPause(false);
-    if (typeof d === 'object' && 'paused' in d) setPause(Boolean(d.paused));
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    setMute(document.hidden);
-    setPause(document.hidden);
-  });
-
-  applyAll();
-})();
