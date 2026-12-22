@@ -32,12 +32,21 @@
   const BEST_KEY = 'dashdot_supercar2d_best';
 
   function loadBest() {
-    try { return Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0); }
-    catch (_) { return 0; }
+    return memoryStore.best;
   }
   function saveBest(v) {
-    try { localStorage.setItem(BEST_KEY, String(v)); } catch (_) {}
+    memoryStore.best = v;
+    try {
+      if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
+        window.bridge.storage.set(BEST_KEY, v);
+      }
+    } catch (_) {}
   }
+
+  const memoryStore = {
+    best: 0,
+    settings: { presetIndex: 0, lightOff: false, speed: 1 }
+  };
 
   let best = loadBest();
 
@@ -55,23 +64,15 @@
   ];
 
   function loadSettings() {
-    try {
-      const raw = localStorage.getItem(SETTINGS_KEY);
-      if (raw) {
-        const d = JSON.parse(raw);
-        const idx = Number(d.presetIndex);
-        const spd = Number(d.speed);
-        return {
-          presetIndex: (Number.isInteger(idx) && idx >= 0 && idx < CAR_PRESETS.length) ? idx : 0,
-          lightOff: !!d.lightOff,
-          speed: [1, 1.25, 1.5].includes(spd) ? spd : 1
-        };
-      }
-    } catch (_) {}
-    return { presetIndex: 0, lightOff: false, speed: 1 };
+    return Object.assign({}, memoryStore.settings);
   }
   function saveSettings() {
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (_) {}
+    memoryStore.settings = Object.assign({}, settings);
+    try {
+      if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
+        window.bridge.storage.set(SETTINGS_KEY, JSON.stringify(settings));
+      }
+    } catch (_) {}
   }
   let settings = loadSettings();
 
@@ -286,6 +287,14 @@
     }
   }
 
+  function showGameOverAd() {
+    try {
+      if (window.bridge && window.bridge.advertisement && typeof window.bridge.advertisement.showInterstitial === 'function') {
+        window.bridge.advertisement.showInterstitial('game_over');
+      }
+    } catch (e) {}
+  }
+
   function endGame() {
     state.mode = 'over';
     state.paused = false;
@@ -296,6 +305,7 @@
     state.shake = 0.55;
     spawnParticles();
     playCrash();
+    setTimeout(showGameOverAd, 600);
 
     if (state.score > best) {
       best = state.score;
@@ -856,6 +866,16 @@
     if (!isFinite(dt) || dt < 0) dt = 0;
     if (dt > 0.05) dt = 0.05;
 
+    if (!bridgeGameReadySent && state.mode === 'start') {
+      bridgeGameReadySent = true;
+      try {
+        if (window.bridge && window.bridge.platform && typeof window.bridge.platform.sendMessage === 'function') {
+          window.bridge.platform.sendMessage('game_ready');
+          console.log('Sent game_ready to Playgama');
+        }
+      } catch (e) {}
+    }
+
     if (state.mode === 'playing') {
       if (state.paused) {
         lastTs = ts;
@@ -1034,10 +1054,117 @@
     new ResizeObserver(() => resize()).observe(canvas);
   }
 
+
+
+  // ---------- Platform Audio/Mute signals ----------
+  let platformMuted = false;
+  function applyPlatformMute() {
+    try {
+      if (!actx) return;
+      if (platformMuted) {
+        if (actx.state === 'running') actx.suspend().catch(() => {});
+      } else {
+        if (actx.state === 'suspended') actx.resume().catch(() => {});
+      }
+    } catch (_) {}
+  }
+  function setupPlatformAudioListeners() {
+    try {
+      if (window.bridge && window.bridge.platform && typeof window.bridge.platform.on === 'function') {
+        window.bridge.platform.on('audio_state_changed', (isMuted) => {
+          platformMuted = !!isMuted;
+          applyPlatformMute();
+        });
+        window.bridge.platform.on('mute', () => {
+          platformMuted = true;
+          applyPlatformMute();
+        });
+        window.bridge.platform.on('unmute', () => {
+          platformMuted = false;
+          applyPlatformMute();
+        });
+        console.log('Platform audio listeners registered');
+      }
+    } catch (_) {}
+  }
+
+  // ---------- Playgama Ad State Handling ----------
+  let adPausedGame = false;
+  function setupAdListeners() {
+    try {
+      if (window.bridge && window.bridge.advertisement && typeof window.bridge.advertisement.on === 'function') {
+        window.bridge.advertisement.on('interstitial_state_changed', (adState) => {
+          if (adState === 'opened') {
+            if (actx && actx.state === 'running') { actx.suspend().catch(() => {}); }
+            if (state.mode === 'playing' && !state.paused) {
+              adPausedGame = true;
+              state.paused = true;
+              state.keys.left = false;
+              state.keys.right = false;
+              state.pointer.active = false;
+              updatePauseBtn();
+            }
+          } else if (adState === 'closed') {
+            if (actx && actx.state === 'suspended') { actx.resume().catch(() => {}); }
+            if (adPausedGame) {
+              adPausedGame = false;
+              state.paused = false;
+              updatePauseBtn();
+              lastTs = 0;
+            }
+          }
+        });
+        console.log('Playgama ad listeners registered');
+      }
+    } catch (e) {}
+  }
+
   // ---------- Init ----------
-  updateBestUI();
-  updatePauseBtn();
-  buildSettingsUI();
-  resize();
-  requestAnimationFrame(loop);
+  let bridgeGameReadySent = false;
+
+  async function initBridge() {
+    if (window.bridge && typeof window.bridge.initialize === 'function') {
+      try {
+        await window.bridge.initialize();
+        console.log('Playgama Bridge initialized');
+
+        if (window.bridge.storage && typeof window.bridge.storage.get === 'function') {
+          try {
+            const data = await window.bridge.storage.get([BEST_KEY, SETTINGS_KEY]);
+            if (Array.isArray(data)) {
+              if (data[0] !== null && data[0] !== undefined) {
+                const b = parseInt(data[0], 10);
+                if (isFinite(b) && b > 0) best = b;
+              }
+              if (data[1] !== null && data[1] !== undefined) {
+                const parsed = typeof data[1] === 'string' ? JSON.parse(data[1]) : data[1];
+                if (parsed && typeof parsed === 'object') {
+                  const idx = Number(parsed.presetIndex);
+                  if (Number.isInteger(idx) && idx >= 0 && idx < CAR_PRESETS.length) settings.presetIndex = idx;
+                  if (typeof parsed.lightOff === 'boolean') settings.lightOff = parsed.lightOff;
+                  const spd = Number(parsed.speed);
+                  if ([1, 1.25, 1.5].includes(spd)) settings.speed = spd;
+                }
+              }
+            }
+          } catch (_) {}
+        }
+      } catch (e) {
+        console.warn('Bridge init failed:', e);
+      }
+    }
+  }
+
+  async function startApp() {
+    await initBridge();
+    setupAdListeners();
+    setupPlatformAudioListeners();
+    updateBestUI();
+    updatePauseBtn();
+    buildSettingsUI();
+    resize();
+    requestAnimationFrame(loop);
+  }
+
+  startApp();
 })();
