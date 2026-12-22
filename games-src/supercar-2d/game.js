@@ -1877,85 +1877,100 @@
   setInterval(syncAudio, 60);
 })();
 
-
-// === SuperCar2D_Final Bridge ===
+// === SuperCar2D_Clean_Fix ===
 (() => {
   const soundBtn = document.getElementById('soundToggle');
   let userMuted = false;
-  let platformMuted = false;
-  let platformPaused = false;
+  let sysMuted = false;
+  let sysPaused = false;
 
-  function syncSoundUI() {
-    const on = !userMuted;
+  function collectAudio() {
+    const set = new Set(document.querySelectorAll('audio'));
+    for (const k of Object.keys(window)) {
+      try {
+        const v = window[k];
+        if (v instanceof HTMLAudioElement) set.add(v);
+        else if (v && typeof v === 'object') {
+          for (const sub of Object.values(v)) {
+            if (sub instanceof HTMLAudioElement) set.add(sub);
+          }
+        }
+      } catch (_) {}
+    }
+    return [...set];
+  }
+
+  function applyAll() {
+    const muted = userMuted || sysMuted || sysPaused;
+    for (const a of collectAudio()) {
+      a.muted = muted;
+      if (muted) {
+        try { a.volume = 0; a.pause(); } catch (_) {}
+      }
+    }
+    if (window.AudioCtx && typeof window.AudioCtx.suspend === 'function') {
+      try { muted ? window.AudioCtx.suspend() : window.AudioCtx.resume(); } catch (_) {}
+    }
+    if (typeof syncAudio === 'function') {
+      try { syncAudio(); } catch (_) {}
+    }
     if (soundBtn) {
+      const on = !userMuted;
       soundBtn.textContent = on ? 'ON' : 'OFF';
       soundBtn.classList.toggle('on', on);
       soundBtn.setAttribute('aria-pressed', String(on));
     }
   }
 
-  function applyMediaMute() {
-    const muted = Boolean(userMuted || platformMuted || platformPaused);
-    document.querySelectorAll('audio').forEach((el) => {
-      el.muted = muted;
-      if (muted) el.pause();
-    });
-    if (typeof syncAudio === 'function') {
-      try { syncAudio(); } catch (_) {}
-    }
-  }
-
-  function setPlatformMute(muted) {
-    platformMuted = Boolean(muted);
-    applyMediaMute();
-  }
-
-  function setPlatformPause(paused) {
-    platformPaused = Boolean(paused);
+  function setMute(v) { sysMuted = Boolean(v); applyAll(); }
+  function setPause(v) {
+    sysPaused = Boolean(v);
     if (typeof state !== 'undefined' && state) {
-      if (platformPaused && state.mode === 'playing' && !state.paused && typeof pauseGame === 'function') {
+      if (sysPaused && state.mode === 'playing' && !state.paused && typeof pauseGame === 'function') {
         pauseGame();
-      } else if (platformPaused) {
+      } else if (sysPaused) {
         state.paused = true;
-      } else if (!platformPaused && state.mode === 'playing' && state.paused && typeof resumeGame === 'function') {
+      } else if (!sysPaused && state.mode === 'playing' && state.paused && typeof resumeGame === 'function') {
         resumeGame();
       }
     }
-    applyMediaMute();
+    applyAll();
   }
 
   if (soundBtn) {
     soundBtn.addEventListener('click', (e) => {
       e.preventDefault();
       userMuted = !userMuted;
-      syncSoundUI();
-      applyMediaMute();
+      applyAll();
     });
   }
 
   const p = window.bridge && window.bridge.platform;
   if (p && typeof p.on === 'function') {
-    p.on('mute', () => setPlatformMute(true));
-    p.on('unmute', () => setPlatformMute(false));
-    p.on('audio_state_changed', (v) => setPlatformMute(Boolean(v)));
-    p.on('pause_state_changed', (v) => setPlatformPause(Boolean(v)));
+    p.on('mute', () => setMute(true));
+    p.on('unmute', () => setMute(false));
+    p.on('audio_state_changed', (m) => setMute(Boolean(m)));
+    p.on('pause', () => setPause(true));
+    p.on('resume', () => setPause(false));
+    p.on('pause_state_changed', (ps) => setPause(Boolean(ps)));
   }
 
   window.addEventListener('message', (ev) => {
     const d = ev && ev.data;
     if (!d) return;
-    const t = typeof d === 'string' ? d : (d.type || d.event || '');
-    if (t === 'mute' || t === 'audio:mute' || d.muted === true) setPlatformMute(true);
-    if (t === 'unmute' || t === 'audio:unmute' || d.muted === false) setPlatformMute(false);
-    if (t === 'pause' || t === 'game:pause' || d.paused === true) setPlatformPause(true);
-    if (t === 'resume' || t === 'game:resume' || d.paused === false) setPlatformPause(false);
+    const t = typeof d === 'string' ? d : (d.type || d.event || d.name || '');
+    if (/mute/i.test(t) && !/unmute/i.test(t)) setMute(true);
+    if (/unmute/i.test(t)) setMute(false);
+    if (typeof d === 'object' && 'muted' in d) setMute(Boolean(d.muted));
+    if (/pause|blur|hide|suspend/i.test(t)) setPause(true);
+    if (/resume|focus|show|play/i.test(t)) setPause(false);
+    if (typeof d === 'object' && 'paused' in d) setPause(Boolean(d.paused));
   });
 
   document.addEventListener('visibilitychange', () => {
-    setPlatformMute(document.hidden);
-    setPlatformPause(document.hidden);
+    setMute(document.hidden);
+    setPause(document.hidden);
   });
 
-  syncSoundUI();
-  applyMediaMute();
+  applyAll();
 })();
