@@ -1,35 +1,5 @@
 window.DASHDOT_GAMES = [
   {
-    "id": "supercar-2d",
-    "title": "SuperCar 2D",
-    "category": "Racing",
-    "meta": "Racing • 2D • Arcade",
-    "description": "Dodge traffic, survive the highway and beat your best distance in a fast top-down 2D racer.",
-    "tags": "supercar 2d racing browser game free online",
-    "icon": "racer",
-    "thumb": "https://i.ibb.co.com/KxxQmmD9/1797857243881.jpg",
-    "embed": "https://dashdot.ownowl.app/games-src/supercar-2d/index.html?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play SuperCar 2D Online Free — Racing Game | DashDot",
-    "seoDescription": "Play SuperCar 2D free online on DashDot. Dodge traffic, survive the highway and beat your best distance in a fast top-down 2D racer.",
-    "keywords": "SuperCar 2D, Racing browser game, free online game, play SuperCar 2D",
-    "howToPlay": "Follow the on-screen controls to play SuperCar 2D directly in your browser. No download required."
-  },
-  {
-    "id": "flapup",
-    "title": "FlapUp",
-    "category": "Arcade",
-    "meta": "Arcade • Tap & Fly",
-    "description": "Tap to flap your wings and guide your bird upward through tricky tower obstacles. Time your jumps carefully and climb as high as you can!",
-    "tags": "flapup arcade browser game free online",
-    "icon": "arcade",
-    "thumb": "https://pinpinzap.com/lovable-uploads/9ac7ce1a-b3e2-48ac-863b-260f8280afdc.png",
-    "embed": "https://media.pinpinteam.com/plugin/birdieTower/index.html?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play FlapUp Online Free — Arcade Game | DashDot",
-    "seoDescription": "Play FlapUp free online on DashDot. Tap to flap your wings and guide your bird upward through tricky tower obstacles. Time your jumps carefully and climb as high as you can!",
-    "keywords": "FlapUp, Arcade browser game, free online game, play FlapUp",
-    "howToPlay": "Follow the on-screen controls to play FlapUp directly in your browser. No download required."
-  },
-  {
     "id": "tricky-story-friendly-help",
     "title": "Tricky Story: Friendly Help",
     "category": "Puzzle",
@@ -328,20 +298,5 @@ window.DASHDOT_GAMES = [
     "seoDescription": "Play Car Crash Sandbox free online. Crash, smash, and test car physics in an open driving sandbox browser game. Instant browser play, no downloads...",
     "keywords": "car crash sandbox, car crash physics game, driving sandbox browser, smash cars online",
     "howToPlay": "Drive freely, hit ramps, and crash cars to see realistic physics effects in the sandbox."
-  },
-  {
-    "id": "age-of-heroes",
-    "title": "Age of Heroes",
-    "category": "Simulation",
-    "meta": "Simulation • Game",
-    "description": "Build a hero army, defend towers and conquer eras in Age of Heroes! Welcome to Age of Heroes — a world where heroes are born, armies march through eras, and every battle decides the fate of an empire. Lead an army, build fortresses, and guide your warriors to victory in epic battles from ancient times to the future. RPG elements and tower defense battles await you across eras, wars, and legendary castle sieges! Gather an army, develop heroes, protect every tower, and lead your knights through the ages — from ancient battles to futuristic warfare. Each era brings a new battle, a new tower, a new evolution. LEAD HEROES TO VICTORY You are the strategist and commander who decides the outcome of every battle. Create a squad of heroes and pets, combine the power of knights, mages, and warriors from different eras. Develop tower defense tactics and strike first. • Tactical battles and diverse game modes • Tower defense elements and fortress attacks • PvP battles between top teams • Heroes from different eras ready to fight for territories ERAS, CENTURIES AND THE EVOLUTION OF WAR",
-    "tags": "age of heroes simulation browser game free online",
-    "icon": "arcade",
-    "thumb": "https://static.playgama.com/p-img/pg/age-of-heroes/icon/cc3d6b873852451a94931332e45e20a9?width=448",
-    "embed": "https://playgama.com/export/game/age-of-heroes?clid=p_ab4ea63d-31e0-4fa1-8905-eb8a03bd04cc",
-    "seoTitle": "Play Age of Heroes Online Free | DashDot",
-    "seoDescription": "Play Age of Heroes free online on DashDot. Build a hero army, defend towers and conquer eras in Age of Heroes! Welcome to Age of Heroes — a world...",
-    "keywords": "Age of Heroes, Simulation browser game, free online game, play Age of Heroes",
-    "howToPlay": "Follow the on-screen controls to play Age of Heroes directly in your browser. No download required."
   }
 ];

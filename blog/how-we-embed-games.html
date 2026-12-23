@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How do we embed browser games on DashDot? — DashDot Blog</title>
-  <meta name="description" content="How DashDot embeds Playgama browser games via iframe and partner catalogs — and what it means for players and site performance." />
+  <title>How do we embed browser games on DDG? — DDG Blog</title>
+  <meta name="description" content="How DDG embeds Playgama browser games via iframe and partner catalogs — and what it means for players and site performance." />
   <meta name="theme-color" content="#000000" />
   <link rel="canonical" href="https://dashdot.ownowl.app/blog/how-we-embed-games.html" />
-  <meta property="og:title" content="How do we embed browser games on DashDot?" />
-  <meta property="og:description" content="How Playgama partner embeds work on DashDot." />
+  <meta property="og:title" content="How do we embed browser games on DDG?" />
+  <meta property="og:description" content="How Playgama partner embeds work on DDG." />
   <meta property="og:url" content="https://dashdot.ownowl.app/blog/how-we-embed-games.html" />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261221b" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261224a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "How do we embed browser games on DashDot?",
-    "description": "How Playgama partner embeds work on DashDot.",
+    "headline": "How do we embed browser games on DDG?",
+    "description": "How Playgama partner embeds work on DDG.",
     "datePublished": "2026-12-20",
     "dateModified": "2026-12-20",
-    "author": { "@type": "Organization", "name": "DashDot Gaming Studio" },
-    "publisher": { "@type": "Organization", "name": "DashDot Gaming Studio", "url": "https://dashdot.ownowl.app/" },
+    "author": { "@type": "Organization", "name": "DDG" },
+    "publisher": { "@type": "Organization", "name": "DDG", "url": "https://dashdot.ownowl.app/" },
     "mainEntityOfPage": "https://dashdot.ownowl.app/blog/how-we-embed-games.html"
   }
   </script>
@@ -33,20 +33,20 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta property="og:site_name" content="DashDot" />
+  <meta property="og:site_name" content="DDG" />
   <meta property="og:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="twitter:title" content="How do we embed browser games on DashDot? — DashDot Blog" />
-  <meta name="twitter:description" content="How DashDot embeds Playgama browser games via iframe and partner catalogs — and what it means for players and site performance." />
+  <meta name="twitter:title" content="How do we embed browser games on DDG? — DDG Blog" />
+  <meta name="twitter:description" content="How DDG embeds Playgama browser games via iframe and partner catalogs — and what it means for players and site performance." />
 </head>
 <body>
   <a class="skip-link" href="#article">Skip to article</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/" aria-label="DashDot Home">
-        <span class="brand-name">DashDot</span>
+      <a class="brand" href="/" aria-label="DDG Home">
+        <span class="brand-name">DDG</span>
         <span class="brand-sub">Blog</span>
       </a>
       <div class="header-actions">
@@ -70,13 +70,13 @@
     <article>
       <header class="pg-article-head">
         <span class="pg-kicker">BUSINESS FAQS</span>
-        <h1 class="pg-title">How do we embed browser games on DashDot?</h1>
+        <h1 class="pg-title">How do we embed browser games on DDG?</h1>
         <div class="pg-meta-pills">
           <span class="pg-pill">20 December 2026</span>
           <span class="pg-pill">Updated 20 December 2026</span>
           <span class="pg-pill">4 min read</span>
         </div>
-        <p class="pg-byline">by DashDot Gaming Studio</p>
+        <p class="pg-byline">by DDG</p>
       </header>
 
       <ul class="pg-glance">
@@ -89,13 +89,13 @@
       </ul>
 
       <div class="pg-body">
-        <p>To embed games, DashDot uses a catalog partner’s export link or iframe script inside our Games page: the games are served directly from the provider’s servers, so we host none of the game files ourselves. With <strong>Playgama Partners</strong>, we select from thousands of browser games available to partner sites and embed them via iframe/API.</p>
+        <p>To embed games, DDG uses a catalog partner’s export link or iframe script inside our Games page: the games are served directly from the provider’s servers, so we host none of the game files ourselves. With <strong>Playgama Partners</strong>, we select from thousands of browser games available to partner sites and embed them via iframe/API.</p>
 
         <h2 id="how-it-works">How embedding works</h2>
         <p>Each game entry in our catalog stores a Playgama export URL with our partner <code>clid</code>. When you tap <strong>Play</strong>, the game loads inside a dedicated player modal with Fullscreen and Minimize controls. Closing the player returns you to the catalog.</p>
 
         <h2 id="why-partner">Why we use embedded catalogs</h2>
-        <p>Instead of hosting hundreds of megabytes of game files, an embedded catalog lets DashDot stay fast and static on GitHub Pages while delivering a wide variety of genres: puzzle, racing, action, sports, simulation and casual mini games.</p>
+        <p>Instead of hosting hundreds of megabytes of game files, an embedded catalog lets DDG stay fast and static on GitHub Pages while delivering a wide variety of genres: puzzle, racing, action, sports, simulation and casual mini games.</p>
 
         <h2 id="player-experience">What players get</h2>
         <ul>
@@ -106,13 +106,13 @@
         </ul>
 
         <h2 id="revenue">Ads &amp; partner support</h2>
-        <p>Partner programs such as Playgama Partners may show ads inside embedded games and share revenue with partner sites. This supports keeping DashDot free to use. DashDot does not sell personal accounts or require sign-up to play.</p>
+        <p>Partner programs such as Playgama Partners may show ads inside embedded games and share revenue with partner sites. This supports keeping DDG free to use. DDG does not sell personal accounts or require sign-up to play.</p>
 
         <h2 id="rights">Game ownership &amp; rights</h2>
-        <p>All embedded games and thumbnails remain the intellectual property of their respective developers and rights holders. DashDot Gaming Studio does not claim ownership of third-party games. See our <a href="../disclaimer.html">Disclaimer</a> for full details.</p>
+        <p>All embedded games and thumbnails remain the intellectual property of their respective developers and rights holders. DDG does not claim ownership of third-party games. See our <a href="../disclaimer.html">Disclaimer</a> for full details.</p>
 
         <div class="pg-note">
-          Ready to play? Open the <a href="../games.html">DashDot Games catalog</a> and pick a title.
+          Ready to play? Open the <a href="../games.html">DDG Games catalog</a> and pick a title.
         </div>
       </div>
     </article>
@@ -121,7 +121,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="brand-name">DashDot</span>
+        <span class="brand-name">DDG</span>
         <span class="footer-sub">Free browser games</span>
       </div>
       <div class="footer-links">
@@ -131,7 +131,7 @@
         <a href="../terms.html">Terms</a>
         <a href="../disclaimer.html">Disclaimer</a>
       </div>
-      <p class="copyright">© 2026. DashDot Gaming Studio.</p>
+      <p class="copyright">© 2026. DDG.</p>
     </div>
   </footer>
 </body>
