@@ -101,6 +101,7 @@
   let W = 0, H = 0, DPR = 1;
   let roadW = 0, roadX = 0, laneW = 0, carW = 0, carH = 0, playerY = 0, minX = 0, maxX = 0;
   let roadGrad = null;
+  let gameScale = 1;
 
   const state = {
     mode: 'start',
@@ -202,20 +203,36 @@
 
   // ---------- Layout ----------
   function computeLayout() {
-    roadW = Math.min(W * 0.86, 460);
+    // Reference design: 360x640 -> scale 1.0. Mini screens scale down proportionally.
+    const uiScale = Math.max(0.42, Math.min(1.0, Math.min(W / 360, H / 640)));
+    gameScale = uiScale;
+
+    // Road: width-proportional, capped, with proportional minimum
+    const maxRoad = 460;
+    const minRoad = 140 * uiScale;
+    roadW = Math.max(minRoad, Math.min(W * 0.86, maxRoad));
     roadX = (W - roadW) / 2;
     laneW = roadW / 3;
-    carW = Math.max(34, Math.min(laneW * 0.62, 62));
+
+    // Car: based on lane width AND on UI scale so it never stays too big on mini screens
+    const byLane = laneW * 0.62;
+    const byScale = 62 * uiScale;
+    carW = Math.max(12, Math.min(byLane, byScale));
     carH = carW * 1.85;
-    const bottomPad = Math.max(20, H * 0.05);
+
+    const bottomPad = Math.max(6, H * 0.04);
     playerY = H - carH * 1.35 - bottomPad;
-    minX = roadX + carW / 2 + 6;
-    maxX = roadX + roadW - carW / 2 - 6;
+
+    minX = roadX + carW / 2 + 4;
+    maxX = roadX + roadW - carW / 2 - 4;
 
     roadGrad = ctx.createLinearGradient(roadX, 0, roadX + roadW, 0);
     roadGrad.addColorStop(0, '#0a0a12');
     roadGrad.addColorStop(0.5, '#10101c');
     roadGrad.addColorStop(1, '#0a0a12');
+
+    // Expose to CSS for HUD scaling if needed
+    try { document.documentElement.style.setProperty('--game-scale', uiScale.toFixed(3)); } catch (_) {}
   }
 
 
@@ -259,7 +276,7 @@
 
   function v14DrawZebra(y) {
     if (typeof roadX === 'undefined' || typeof roadW === 'undefined') return;
-    const sq = 18;
+    const sq = Math.max(10, 18 * gameScale);
     const cols = Math.max(4, Math.ceil(roadW / sq));
     const cellW = roadW / cols;
     for (let r = 0; r < 2; r++) {
@@ -403,7 +420,7 @@
         const lanes = [0.18, 0.5, 0.82];
         const cx = roadX + roadW * lanes[Math.floor(Math.random() * lanes.length)];
         const blocked = Array.isArray(state.traffic) && state.traffic.some(t => Math.abs(t.x - cx) < 46 && t.y < 120);
-        if (!blocked) v14Coins.push({ x: cx, y: -28, r: 15 });
+        if (!blocked) v14Coins.push({ x: cx, y: -28, r: Math.max(8, 15 * gameScale) });
       }
     }
 
@@ -432,17 +449,17 @@
       ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
       ctx.fillStyle = '#facc15';
       ctx.fill();
-      ctx.lineWidth = 3;
+      ctx.lineWidth = Math.max(1.5, 3 * gameScale);
       ctx.strokeStyle = '#fef9c3';
       ctx.stroke();
       ctx.fillStyle = '#713f12';
-      ctx.font = 'bold 13px sans-serif';
+      ctx.font = 'bold ' + Math.max(8, Math.round(13 * gameScale)) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('C', c.x, c.y + 0.5);
       ctx.restore();
 
-      if (Math.hypot(c.x - px, c.y - py) < c.r + 32) {
+      if (Math.hypot(c.x - px, c.y - py) < c.r + Math.max(14, carW * 0.55)) {
         v14Coins.splice(i, 1);
         v15AddCoins(3);
         v14CoinSfx();
@@ -1076,16 +1093,20 @@
     }
     ctx.fillRect(roadX, 0, roadW, H);
 
-    // Road edges
+    // Road edges (scaled)
+    const edgeW = Math.max(2, 3 * gameScale);
     ctx.fillStyle = 'rgba(155,123,250,0.35)';
-    ctx.fillRect(roadX - 3, 0, 3, H);
-    ctx.fillRect(roadX + roadW, 0, 3, H);
+    ctx.fillRect(roadX - edgeW, 0, edgeW, H);
+    ctx.fillRect(roadX + roadW, 0, edgeW, H);
 
-    // Lane dashes
+    // Lane dashes (scaled)
+    const dashLine = Math.max(2, 3 * gameScale);
+    const dashLen  = Math.max(10, 26 * gameScale);
+    const dashGap  = Math.max(12, 34 * gameScale);
     ctx.save();
     ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([26, 34]);
+    ctx.lineWidth = dashLine;
+    ctx.setLineDash([dashLen, dashGap]);
     ctx.lineDashOffset = -state.roadOffset;
     for (let i = 1; i < 3; i++) {
       const lx = roadX + laneW * i;
@@ -1107,7 +1128,7 @@
         const baseX = side < 0
           ? roadX - 14 - (i % 3) * 10
           : roadX + roadW + 14 + (i % 3) * 10;
-        const len = 30 + (spd / 700) * 70;
+        const len = (30 + (spd / 700) * 70) * Math.max(0.45, gameScale);
         const y = ((i * 173 + state.roadOffset * 1.7) % (H + 160)) - 80;
         ctx.beginPath();
         ctx.moveTo(baseX, y);

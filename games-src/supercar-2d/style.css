@@ -732,3 +732,55 @@ canvas {
   .hud-stats { padding: 5px 9px; min-width: 60px; }
   .hud-stat strong { font-size: 0.9rem; }
 }
+
+/* ===== Mini-screen proportional scaling ===== */
+@media (max-width: 520px), (max-height: 500px) {
+  .hud-brand { font-size: 0.82rem; padding: 6px 9px; gap: 5px; }
+  .hud-brand .brand-games { font-size: 0.76rem; padding-left: 5px; }
+  .hud-stats { padding: 5px 8px; min-width: 56px; gap: 2px; }
+  .hud-stat span { font-size: 0.5rem; letter-spacing: 0.1em; }
+  .hud-stat strong { font-size: 0.9rem; }
+  .hud-sub-coin { font-size: 0.56rem; margin-top: 3px; padding-top: 3px; }
+  .hud-sub-coin.best-coin-box { font-size: 0.52rem; }
+
+  .icon-btn { width: 34px; height: 34px; border-radius: 10px; }
+  .icon-btn svg { width: 15px; height: 15px; }
+  .icon-btn.pause-btn { bottom: calc(10px + env(safe-area-inset-bottom) + 42px); }
+
+  .card { padding: 14px 14px; border-radius: 16px; }
+  .card h1 { font-size: 1.4rem; margin-bottom: 8px; }
+  .card p { font-size: 0.8rem; margin-bottom: 10px; }
+  .brand-line { font-size: 0.7rem; margin-bottom: 8px; }
+  .hints span { font-size: 0.68rem; padding: 4px 8px; }
+  .hints { margin-bottom: 10px; }
+  .btn { padding: 10px 14px; font-size: 0.86rem; }
+  .score-big { font-size: 1.9rem; margin: 2px 0 6px; }
+  .best-line { font-size: 0.72rem; margin-top: 8px; }
+  .settings-card h1 { font-size: 1.2rem; margin-bottom: 10px; }
+  .setting-label { font-size: 0.76rem; }
+  .setting-sub { font-size: 0.66rem; }
+  .setting-row { padding: 8px 10px; margin-bottom: 10px; }
+  .swatch-btn { width: 26px; height: 26px; }
+  #speedSeg button { min-height: 34px !important; padding: 7px 8px !important; font-size: 12px !important; }
+  .km-banner { font-size: 12px; padding: 8px 14px; }
+}
+
+@media (max-height: 380px) {
+  .hud-brand { font-size: 0.72rem; padding: 4px 7px; }
+  .hud-brand .brand-games { font-size: 0.66rem; }
+  .hud-stats { padding: 4px 7px; min-width: 50px; }
+  .hud-stat span { font-size: 0.44rem; }
+  .hud-stat strong { font-size: 0.8rem; }
+  .hud-sub-coin, .hud-sub-coin.best-coin-box { font-size: 0.48rem; }
+  .icon-btn { width: 30px; height: 30px; }
+  .icon-btn svg { width: 13px; height: 13px; }
+  .icon-btn.pause-btn { bottom: calc(8px + env(safe-area-inset-bottom) + 36px); }
+  .card { padding: 10px 10px; border-radius: 14px; max-width: 92vw; }
+  .card h1 { font-size: 1.2rem; margin-bottom: 6px; }
+  .btn { padding: 8px 10px; font-size: 0.78rem; }
+  .score-big { font-size: 1.6rem; }
+}
+
+@media (max-height: 300px) {
+  .hud-sub-coin.best-coin-box { display: none; }
+}
