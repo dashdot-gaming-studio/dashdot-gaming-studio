@@ -3,3 +3,8 @@ supercar-2d.zip
 supercar-2d*.zip
 
 supercar-2d*.zip
+
+SC2DTest.zip
+*.bak_*
+.bak_final/
+supercar-2d*.zip
