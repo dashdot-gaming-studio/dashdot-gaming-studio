@@ -1,0 +1,90 @@
+:root {
+  --brand: #9b7bfa; --brand-light: #b7a0ff; --brand-soft: rgba(155,123,250,.16);
+  --border: rgba(255,255,255,.08); --border-strong: rgba(155,123,250,.55);
+  --text: #fff; --muted: #9c9ca8; --surface: #0c0c12;
+  --font-brand: "Fredoka","Outfit",system-ui,sans-serif;
+  --font-ui: "Outfit",system-ui,sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; background: #000; overflow: hidden;
+  overscroll-behavior: none; font-family: var(--font-ui); color: var(--text);
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+#wrap { position: relative; width: 100%; height: 100%; background: #000; overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.hud { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px 0 14px; pointer-events: none; }
+.hud-brand { display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 12px; border-radius: 12px; background: rgba(8,8,14,.62); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); font-family: var(--font-brand); font-weight: 700; font-size: .98rem; line-height: 1; white-space: nowrap; }
+.hud-brand .brand-dash { color: var(--brand); }
+.hud-brand .brand-games { color: #fff; font-size: .9rem; padding-left: 7px; border-left: 1px solid rgba(255,255,255,.18); }
+.hud-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 7px 12px; border-radius: 12px; background: rgba(8,8,14,.62); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); min-width: 74px; }
+.hud-stat { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; width: 100%; }
+.hud-stat span { font-size: .58rem; letter-spacing: .14em; color: var(--muted); font-weight: 600; line-height: 1; }
+.hud-stat strong { font-family: var(--font-brand); font-size: 1.05rem; line-height: 1; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.hud-divider { width: 100%; height: 1px; background: rgba(255,255,255,.08); margin: 1px 0; }
+.hud-sub-coin { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(255,255,255,.12); color: #fde047; font-size: 11px; font-weight: 700; }
+
+.icon-btn { position: absolute; z-index: 12; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--brand-soft); color: var(--brand-light); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(8px); }
+.icon-btn.pause-btn { bottom: calc(12px + env(safe-area-inset-bottom) + 50px); }
+.icon-btn:hover { background: rgba(155,123,250,.28); color: #fff; }
+
+.touch-controls { position: absolute; z-index: 8; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; padding: 0 16px; pointer-events: none; }
+.touch-btn { pointer-events: auto; width: 84px; height: 84px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(8,8,14,.55); color: #fff; font-family: var(--font-brand); font-weight: 700; font-size: .8rem; letter-spacing: .06em; backdrop-filter: blur(8px); cursor: pointer; user-select: none; touch-action: none; }
+.touch-btn.gas { background: rgba(155,123,250,.28); color: #fff; border-color: var(--brand); }
+.touch-btn.gas:active, .touch-btn.gas.pressed { background: var(--brand); color: #000; }
+.touch-btn.brake:active, .touch-btn.brake.pressed { background: #14141d; border-color: var(--border-strong); }
+
+.overlay { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.62); backdrop-filter: blur(6px); touch-action: manipulation; }
+.overlay.hidden { display: none; }
+.card { width: min(92vw, 380px); max-height: 90dvh; overflow-y: auto; text-align: center; padding: 22px 20px; border-radius: 22px; background: linear-gradient(160deg, rgba(155,123,250,.12), #0b0b10 48%); border: 1px solid rgba(155,123,250,.35); box-shadow: 0 22px 60px rgba(0,0,0,.65); }
+.brand-line { font-family: var(--font-brand); font-weight: 600; font-size: .82rem; color: var(--muted); margin-bottom: 12px; }
+.brand-line span { color: var(--brand); font-weight: 700; }
+.card h1 { margin: 0 0 10px; font-family: var(--font-brand); font-size: clamp(1.75rem, 6.5vw, 2.25rem); font-weight: 700; line-height: 1.05; color: #fff; }
+.card h1 span { color: var(--brand); }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.card p strong { color: var(--brand-light); }
+.hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.hints span { font-size: .74rem; padding: 5px 10px; border-radius: 999px; background: #121217; border: 1px solid var(--border); color: #d6d6e2; }
+.btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 18px; border-radius: 999px; border: 0; background: var(--brand); color: #000; font-family: var(--font-brand); font-weight: 700; font-size: .95rem; cursor: pointer; box-shadow: 0 10px 26px rgba(155,123,250,.32); }
+.btn.btn-ghost-dark { background: #14141d; border: 1px solid var(--border); color: #fff; box-shadow: none; }
+.best-line { margin-top: 12px; font-size: .8rem; color: var(--muted); }
+.best-line strong { color: var(--brand-light); font-family: var(--font-brand); font-weight: 700; }
+.score-big { font-family: var(--font-brand); font-size: 2.6rem; font-weight: 700; line-height: 1; color: var(--brand); margin: 4px 0 10px; }
+.pause-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.pause-score { margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+.pause-score strong { color: var(--brand); font-family: var(--font-brand); font-weight: 700; font-size: 1.15rem; }
+.settings-card { text-align: left; }
+.settings-card .brand-line, .settings-card h1 { text-align: center; }
+.setting-group { margin-bottom: 14px; }
+.setting-label { font-family: var(--font-brand); font-size: .84rem; font-weight: 600; color: #fff; margin-bottom: 7px; }
+.setting-sub { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 10px 12px; border-radius: 14px; background: #0a0a10; border: 1px solid var(--border); }
+.swatch-row { display: flex; flex-wrap: wrap; gap: 9px; }
+.swatch-btn { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.14); padding: 0; cursor: pointer; }
+.swatch-btn.active { border-color: #fff; box-shadow: 0 0 0 3px rgba(155,123,250,.45); }
+.toggle-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: #14141d; color: var(--muted); font-family: var(--font-brand); font-weight: 700; font-size: .78rem; cursor: pointer; min-width: 58px; }
+.toggle-btn.on { background: var(--brand-soft); border-color: var(--border-strong); color: var(--brand-light); }
+#speedSeg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 8px; }
+#speedSeg button { min-height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #e5e7eb; font-size: 14px; font-weight: 600; cursor: pointer; }
+#speedSeg button.active { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; }
+
+@media (max-width: 520px), (max-height: 500px) {
+  .hud-brand { font-size: .82rem; padding: 6px 9px; }
+  .hud-stats { padding: 5px 8px; min-width: 56px; }
+  .hud-stat strong { font-size: .9rem; }
+  .icon-btn { width: 34px; height: 34px; }
+  .icon-btn.pause-btn { bottom: calc(12px + env(safe-area-inset-bottom) + 42px); }
+  .touch-btn { width: 68px; height: 68px; font-size: .7rem; }
+  .card { padding: 14px; }
+  .card h1 { font-size: 1.4rem; }
+  .btn { padding: 10px 14px; font-size: .86rem; }
+  .score-big { font-size: 1.9rem; }
+}
+@media (max-height: 380px) {
+  .hud-brand, .hud-stats { padding: 4px 7px; }
+  .hud-stat strong { font-size: .8rem; }
+  .touch-btn { width: 58px; height: 58px; font-size: .62rem; }
+  .card { padding: 10px; }
+  .card h1 { font-size: 1.2rem; }
+}

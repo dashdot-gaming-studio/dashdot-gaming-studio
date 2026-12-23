@@ -3,36 +3,44 @@
 
   // ---------- Storage helper (bridge.storage with in-memory fallback) ----------
   const __memStore = {};
-  const Storage = {
-    async get(key) {
+    const Storage = {
+    get(key) {
+      if (key in __memStore) return __memStore[key];
       try {
         if (window.bridge && window.bridge.storage && typeof window.bridge.storage.get === 'function') {
-          const v = await window.bridge.storage.get(key);
-          if (v !== undefined && v !== null) return v;
+          // bridge.storage is async; we can't sync-read, so return memStore only
         }
-      } catch (_) {}
-      if (key in __memStore) return __memStore[key];
-      try { return (__memStore[key] || (()=>{try{return Storage.get(key)}catch(_){return null}})()); } catch (_) { return null; }
+        return localStorage.getItem(key);
+      } catch (_) { return null; }
     },
-    async set(key, val) {
+    set(key, val) {
       __memStore[key] = val;
       try {
         if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
-          await window.bridge.storage.set(key, val);
-          return;
+          Promise.resolve(window.bridge.storage.set(key, val)).catch(() => {});
+        } else {
+          localStorage.setItem(key, String(val));
         }
       } catch (_) {}
-      try { Storage.set(key, String(val)); } catch (_) {}
     },
-    async remove(key) {
+    remove(key) {
       delete __memStore[key];
       try {
         if (window.bridge && window.bridge.storage && typeof window.bridge.storage.remove === 'function') {
-          await window.bridge.storage.remove(key);
-          return;
+          Promise.resolve(window.bridge.storage.remove(key)).catch(() => {});
+        } else {
+          localStorage.removeItem(key);
         }
       } catch (_) {}
-      try { Storage.remove(key); } catch (_) {}
+    },
+    async load(key) {
+      try {
+        if (window.bridge && window.bridge.storage && typeof window.bridge.storage.get === 'function') {
+          const v = await window.bridge.storage.get(key);
+          if (v !== undefined && v !== null) { __memStore[key] = v; return v; }
+        }
+      } catch (_) {}
+      return Storage.get(key);
     }
   };
 
