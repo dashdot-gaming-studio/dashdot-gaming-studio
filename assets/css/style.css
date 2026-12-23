@@ -1650,3 +1650,87 @@ html, body {
   }
   .hero-latest { max-width: 300px; }
 }
+
+/* ===== Latest showcase: always 2 columns (card left, text right) ===== */
+.hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 18px !important;
+}
+
+.latest-showcase {
+  display: grid !important;
+  grid-template-columns: minmax(132px, 40%) minmax(0, 1fr) !important;
+  gap: 14px !important;
+  align-items: start !important;
+  width: 100% !important;
+  margin-top: 8px;
+}
+
+.hero-latest {
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  justify-self: stretch !important;
+}
+
+.latest-card { width: 100%; border-radius: 16px; }
+.latest-thumb { aspect-ratio: 1 / 1; }
+.latest-body { padding: 10px 10px 12px; gap: 4px; }
+.latest-body strong { font-size: clamp(0.95rem, 3vw, 1.15rem); }
+.latest-by { font-size: 0.68rem; }
+
+.latest-actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 8px;
+}
+.latest-cta {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+.latest-more {
+  justify-content: center;
+  font-size: 0.72rem;
+}
+
+.latest-info {
+  padding: 12px 13px 14px !important;
+  border-radius: 16px !important;
+  gap: 6px !important;
+  min-width: 0;
+}
+.latest-info h2 { font-size: clamp(1rem, 3.2vw, 1.35rem); line-height: 1.18; }
+.info-lead { font-size: 0.78rem; margin: 0 0 2px; }
+.info-list { font-size: 0.74rem; line-height: 1.5; padding-left: 15px; }
+.info-list li { margin-bottom: 4px; }
+.info-tags span { font-size: 0.6rem; padding: 3px 7px; }
+
+/* Tablet / Desktop: larger card */
+@media (min-width: 640px) {
+  .latest-showcase {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+  .latest-body { padding: 14px 16px 16px; }
+  .latest-body strong { font-size: 1.12rem; }
+  .latest-by { font-size: 0.78rem; }
+  .latest-actions { flex-direction: row; align-items: center; }
+  .latest-cta { width: auto; flex: 1; padding: 10px 16px; font-size: 0.86rem; }
+  .latest-more { font-size: 0.8rem; }
+  .latest-info { padding: 18px 20px 20px !important; }
+  .latest-info h2 { font-size: 1.5rem; }
+  .info-lead { font-size: 0.88rem; }
+  .info-list { font-size: 0.84rem; padding-left: 18px; }
+  .info-tags span { font-size: 0.7rem; padding: 4px 9px; }
+}
+
+@media (min-width: 860px) {
+  .latest-showcase {
+    grid-template-columns: 300px minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+}
