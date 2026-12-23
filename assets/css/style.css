@@ -1277,3 +1277,36 @@ html, body {
 
 /* Remove old social-strip padding if hidden */
 .social-strip { display: none; }
+
+/* ===== Playful mindful tagline + small studio tag ===== */
+.hero-tagline span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.hero-studio-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px 0;
+  padding: 4px 11px 4px 9px;
+  border-radius: 999px;
+  background: rgba(155, 123, 250, 0.10);
+  border: 1px solid rgba(155, 123, 250, 0.28);
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--brand-light);
+  width: fit-content;
+}
+
+.hero-studio-tag .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px rgba(155, 123, 250, 0.20);
+}
