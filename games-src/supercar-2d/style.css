@@ -690,3 +690,25 @@ canvas, #gameCanvas, .game-canvas {
   max-height: 100%;
   background-color: #0d0b14;
 }
+
+/* === SuperCar2D_QA_BG_Fix === */
+html, body, #app, #root, #game, #game-wrap, .game-wrap, .game-container, iframe {
+  min-width: 100%;
+  min-height: 100%;
+  background-color: #0d0b14;
+}
+
+/* === SuperCar2D_FullBleed_Fix === */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0d0b14;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
