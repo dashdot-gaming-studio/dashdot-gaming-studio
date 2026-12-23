@@ -1185,3 +1185,61 @@ html, body {
 @media (min-width: 640px) {
   .hero-latest { display: none; }  /* show only on mobile */
 }
+
+/* ===== Brand Sub + Latest Card (clean) ===== */
+.brand-sub {
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #ffffff;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+.brand { gap: 8px; }
+
+/* Search bar in header always visible on homepage */
+.games-page .header-search,
+.header-search { display: flex; }
+.header-search { flex: 1; max-width: 520px; }
+.header-search input { width: 100%; }
+
+/* Latest game hero card */
+.hero-latest { display: flex; flex-direction: column; gap: 8px; }
+.hero-latest .section-kicker { margin-bottom: 0; }
+.latest-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 18px;
+  background: #0b0b10; border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(155, 123, 250, .18);
+  transition: transform .18s, border-color .2s, background .2s;
+}
+.latest-card:hover {
+  transform: translateY(-2px);
+  background: #111118;
+  border-color: var(--brand);
+}
+.latest-card img {
+  width: 64px; height: 64px; border-radius: 14px;
+  object-fit: cover; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.1);
+}
+.latest-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.latest-meta strong {
+  font-family: var(--font-brand); font-size: 1rem; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.latest-meta span { font-size: .76rem; color: var(--muted); }
+.latest-cta {
+  flex-shrink: 0; padding: 7px 14px; border-radius: 999px;
+  background: var(--brand); color: #000;
+  font-family: var(--font-brand); font-weight: 700; font-size: .78rem;
+}
+.latest-more {
+  align-self: flex-start; font-size: .78rem; font-weight: 600;
+  color: var(--brand-light);
+}
+.latest-more:hover { text-decoration: underline; }
+
+/* Social buttons compact row */
+.social-strip-inner { flex-wrap: wrap; }
+.social-btn { padding: 8px 12px; font-size: .8rem; }
