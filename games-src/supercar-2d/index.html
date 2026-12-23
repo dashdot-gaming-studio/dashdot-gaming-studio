@@ -6,9 +6,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>SuperCar 2D — DashDot</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="fonts/fonts.css" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -34,7 +32,7 @@
       <div class="hud-stat">
         <span>🪙 COINS</span>
         <strong id="coins">0</strong>
-      <div class="hud-sub-coin best-coin-box"><span>BEST COIN</span><strong id="bestCoins">0</strong></div>
+        <div class="hud-sub-coin best-coin-box"><span>BEST COIN</span><strong id="bestCoins">0</strong></div>
       </div>
     </div>
   </div>
@@ -83,8 +81,8 @@
       <h1>Crash!</h1>
       <div class="score-big" id="finalScore">0</div>
       <p>Best: <strong id="bestOver">0</strong></p>
-      <button id="reviveBtn" class="btn" type="button" style="display:none;display:none !important;" hidden>Pay 10 Coins</button>
-      <button id="restartBtn" class="btn btn-ghost-dark btn-primary" type="button">Play Again</button>
+      <button id="reviveBtn" class="btn" type="button" style="display:none" hidden>Pay 10 Coins</button>
+      <button id="restartBtn" class="btn btn-primary" type="button">Play Again</button>
       <button id="playOtherGamesBtn" class="btn btn-ghost-dark" type="button">Play other games</button>
     </div>
   </div>
@@ -117,10 +115,10 @@
       <div class="setting-group">
         <div class="setting-label">Speed</div>
         <div id="speedSeg" class="speed-seg" role="group" aria-label="Speed">
-        <button type="button" class="speed-btn active" data-speed="1.5">1.5x</button>
-        <button type="button" class="speed-btn" data-speed="2">2x</button>
-        <button type="button" class="speed-btn" data-speed="2.5">2.5x</button>
-      </div>
+          <button type="button" class="speed-btn active" data-speed="1.5">1.5x</button>
+          <button type="button" class="speed-btn" data-speed="2">2x</button>
+          <button type="button" class="speed-btn" data-speed="2.5">2.5x</button>
+        </div>
       </div>
 
       <button id="resetBestBtn" class="btn btn-ghost-dark" type="button">Reset Best Score</button>

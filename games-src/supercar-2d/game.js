@@ -1,6 +1,42 @@
 (() => {
   'use strict';
 
+  // ---------- Storage helper (bridge.storage with in-memory fallback) ----------
+  const __memStore = {};
+  const Storage = {
+    async get(key) {
+      try {
+        if (window.bridge && window.bridge.storage && typeof window.bridge.storage.get === 'function') {
+          const v = await window.bridge.storage.get(key);
+          if (v !== undefined && v !== null) return v;
+        }
+      } catch (_) {}
+      if (key in __memStore) return __memStore[key];
+      try { return (__memStore[key] || (()=>{try{return Storage.get(key)}catch(_){return null}})()); } catch (_) { return null; }
+    },
+    async set(key, val) {
+      __memStore[key] = val;
+      try {
+        if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
+          await window.bridge.storage.set(key, val);
+          return;
+        }
+      } catch (_) {}
+      try { Storage.set(key, String(val)); } catch (_) {}
+    },
+    async remove(key) {
+      delete __memStore[key];
+      try {
+        if (window.bridge && window.bridge.storage && typeof window.bridge.storage.remove === 'function') {
+          await window.bridge.storage.remove(key);
+          return;
+        }
+      } catch (_) {}
+      try { Storage.remove(key); } catch (_) {}
+    }
+  };
+
+
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d', { alpha: false });
 
@@ -101,6 +137,7 @@
   let W = 0, H = 0, DPR = 1;
   let roadW = 0, roadX = 0, laneW = 0, carW = 0, carH = 0, playerY = 0, minX = 0, maxX = 0;
   let roadGrad = null;
+  let gameScale = 1;
   let gameScale = 1;
 
   const state = {
@@ -294,7 +331,7 @@
     v15RunCoins = Math.max(0, Math.floor(val));
     const el = document.getElementById('coins');
     if (el) el.textContent = String(v15RunCoins);
-    try { localStorage.setItem('supercar2d_run_coins', String(v15RunCoins)); } catch (_) {}
+    try { Storage.set('supercar2d_run_coins', String(v15RunCoins)); } catch (_) {}
   }
   function v15AddCoins(delta) {
     v15SetCoins(v15RunCoins + delta);
@@ -343,7 +380,7 @@
   const V15_BEST_COIN_KEY = 'supercar2d_best_coin_v1';
   let v15BestCoins = 0;
   try {
-    v15BestCoins = Math.max(0, parseInt(localStorage.getItem(V15_BEST_COIN_KEY) || '0', 10) || 0);
+    v15BestCoins = Math.max(0, parseInt((__memStore[V15_BEST_COIN_KEY] || (()=>{try{return Storage.get(V15_BEST_COIN_KEY)}catch(_){return null}})()) || '0', 10) || 0);
   } catch (_) {}
 
   function v15SyncBestCoinUI() {
@@ -357,7 +394,7 @@
     const clean = Math.max(0, Math.floor(val));
     if (clean > v15BestCoins) {
       v15BestCoins = clean;
-      try { localStorage.setItem(V15_BEST_COIN_KEY, String(v15BestCoins)); } catch (_) {}
+      try { Storage.set(V15_BEST_COIN_KEY, String(v15BestCoins)); } catch (_) {}
     }
     if (__v15SetCoinsPrev) __v15SetCoinsPrev(clean);
     const el = document.getElementById('coins');
@@ -1178,6 +1215,7 @@
       bridgeGameReadySent = true;
       try {
         if (window.bridge && window.bridge.platform && typeof window.bridge.platform.sendMessage === 'function') {
+          try { if (typeof window.bridge.platform.reportProgress === 'function') window.bridge.platform.reportProgress(100); } catch (_) {}
           window.bridge.platform.sendMessage('game_ready');
           console.log('Sent game_ready to Playgama');
         }
@@ -1299,14 +1337,14 @@
 
   function loadBank() {
     try {
-      const v = parseInt(localStorage.getItem(BANK_KEY) || '0', 10);
+      const v = parseInt((__memStore[BANK_KEY] || (()=>{try{return Storage.get(BANK_KEY)}catch(_){return null}})()) || '0', 10);
       coinBank = Number.isFinite(v) && v >= 0 ? v : 0;
     } catch (_) { coinBank = 0; }
     renderBankUI();
   }
 
   function saveBank() {
-    try { localStorage.setItem(BANK_KEY, String(coinBank)); } catch (_) {}
+    try { Storage.set(BANK_KEY, String(coinBank)); } catch (_) {}
     if (window.bridge && window.bridge.storage && typeof window.bridge.storage.set === 'function') {
       Promise.resolve(window.bridge.storage.set(BANK_KEY, coinBank)).catch(() => {});
     }
@@ -1353,9 +1391,9 @@
       if (typeof saveBest === 'function') saveBest(0);
       if (typeof updateBestUI === 'function') updateBestUI();
       try {
-        localStorage.removeItem('dashdot_supercar2d_best');
-        localStorage.removeItem('dashdot_supercar2d_best_coin');
-        localStorage.setItem('supercar2d_best_coin_v1', '0');
+        Storage.remove('dashdot_supercar2d_best');
+        Storage.remove('dashdot_supercar2d_best_coin');
+        Storage.set('supercar2d_best_coin_v1', '0');
       } catch (_) {}
       if (typeof v15BestCoins !== 'undefined') v15BestCoins = 0;
       if (typeof v15SyncBestCoinUI === 'function') v15SyncBestCoinUI();
@@ -1606,6 +1644,18 @@
     requestAnimationFrame(loop);
   }
 
+
+  // Hide external link button when embedded in Playgama (per Playgama rules)
+  (function __hidePlayOtherInPlaygama() {
+    const inPg = !!(window.bridge && window.bridge.platform);
+    const btn = document.getElementById('playOtherGamesBtn');
+    if (inPg && btn) {
+      btn.style.display = 'none';
+      btn.hidden = true;
+      btn.setAttribute('aria-hidden', 'true');
+    }
+  })();
+
   startApp();
 })();
 
@@ -1663,7 +1713,7 @@
   function applySpeed(val) {
     const num = Number(val);
     const chosen = ALLOWED.includes(num) ? num : 1.5;
-    try { localStorage.setItem('dashdot_supercar2d_speed', String(chosen)); } catch (_) {}
+    try { Storage.set('dashdot_supercar2d_speed', String(chosen)); } catch (_) {}
     if (typeof state !== 'undefined' && state) {
       state.speed = chosen;
       state.speedMultiplier = chosen;
@@ -1688,7 +1738,7 @@
 
   let saved = 1.5;
   try {
-    const raw = parseFloat(localStorage.getItem('dashdot_supercar2d_speed') || '1.5');
+    const raw = parseFloat((__memStore['dashdot_supercar2d_speed'] || (()=>{try{return Storage.get('dashdot_supercar2d_speed')}catch(_){return null}})()) || '1.5');
     if (ALLOWED.includes(raw)) saved = raw;
   } catch (_) {}
   applySpeed(saved);
