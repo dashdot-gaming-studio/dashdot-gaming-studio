@@ -712,3 +712,23 @@ canvas {
   width: 100vw;
   height: 100vh;
 }
+
+/* ===== iframe / Playgama embed safety ===== */
+html, body { height: 100%; min-height: 100%; }
+#wrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 320px;
+}
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+@media (max-height: 420px) {
+  .hud { padding-top: 6px; }
+  .hud-brand { font-size: 0.82rem; padding: 6px 9px; }
+  .hud-stats { padding: 5px 9px; min-width: 60px; }
+  .hud-stat strong { font-size: 0.9rem; }
+}

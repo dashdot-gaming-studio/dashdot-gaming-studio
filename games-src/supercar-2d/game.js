@@ -461,9 +461,15 @@
   }
 
   function resize() {
+    // iframe-safe: prefer parent size if window is tiny, fallback to 360x640
+    let cw = canvas.clientWidth || window.innerWidth || 360;
+    let ch = canvas.clientHeight || window.innerHeight || 640;
+    if (cw < 200) cw = 360;
+    if (ch < 300) ch = 640;
+
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = canvas.clientWidth || window.innerWidth || 360;
-    H = canvas.clientHeight || window.innerHeight || 640;
+    W = cw;
+    H = ch;
     canvas.width = Math.max(1, Math.round(W * DPR));
     canvas.height = Math.max(1, Math.round(H * DPR));
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1416,6 +1422,15 @@
   });
 
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', resize);
+    window.visualViewport.addEventListener('scroll', resize);
+  }
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(() => resize()).observe(canvas); } catch (_) {}
+    try { new ResizeObserver(() => resize()).observe(document.documentElement); } catch (_) {}
+  }
   window.addEventListener('orientationchange', () => setTimeout(resize, 120));
 
   if (window.ResizeObserver) {
