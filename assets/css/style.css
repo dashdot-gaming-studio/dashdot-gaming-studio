@@ -1544,3 +1544,109 @@ html, body {
   .latest-body strong { font-size: 1.12rem; }
   .latest-cta { padding: 10px 16px; font-size: 0.85rem; }
 }
+
+/* ===== Latest Game 2-column showcase ===== */
+.hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+.latest-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.hero-latest {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.latest-info {
+  width: 100%;
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  background: #0b0b10;
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.latest-info .section-kicker {
+  margin-bottom: 0;
+  letter-spacing: .14em;
+}
+
+.latest-info h2 {
+  font-family: var(--font-brand);
+  font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+  line-height: 1.15;
+  color: #fff;
+  margin: 0;
+}
+
+.info-lead {
+  margin: 2px 0 4px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.info-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #cfd0e6;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.info-list li { margin-bottom: 6px; }
+.info-list strong { color: #fff; }
+
+.info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.info-tags span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  border: 1px solid rgba(155, 123, 250, .32);
+  color: var(--brand-light);
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: .72rem;
+  line-height: 1.1;
+}
+
+/* Desktop / Tablet: card left, guide right */
+@media (min-width: 640px) {
+  .latest-showcase {
+    grid-template-columns: minmax(220px, 280px) 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .hero-latest { margin: 0; max-width: 280px; justify-self: start; }
+  .latest-info { padding: 20px 22px 22px; }
+}
+
+@media (min-width: 860px) {
+  .latest-showcase {
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+  }
+  .hero-latest { max-width: 300px; }
+}
