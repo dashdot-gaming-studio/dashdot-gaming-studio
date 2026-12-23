@@ -1310,3 +1310,112 @@ html, body {
   background: var(--brand);
   box-shadow: 0 0 0 3px rgba(155, 123, 250, 0.20);
 }
+
+/* ===== Latest Game Card — big, professional (BioSite-style) ===== */
+.hero-latest {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-latest .section-kicker {
+  margin-bottom: 0;
+  letter-spacing: 0.14em;
+}
+
+.latest-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0b0b10;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 16px 40px rgba(155, 123, 250, 0.20);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.latest-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  box-shadow: 0 22px 52px rgba(155, 123, 250, 0.30);
+}
+
+.latest-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #05050a;
+  display: block;
+}
+
+.latest-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.latest-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.latest-body strong {
+  font-family: var(--font-brand);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.latest-body span {
+  font-family: var(--font-ui);
+  font-size: 0.80rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.latest-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #000000 !important;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 0.88rem;
+  width: 100%;
+  transition: filter .15s, transform .12s;
+}
+
+.latest-card:hover .latest-cta { filter: brightness(1.08); }
+.latest-cta:active { transform: scale(0.97); }
+
+.latest-more {
+  align-self: flex-start;
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: var(--brand-light);
+  text-decoration: none;
+}
+
+.latest-more:hover { text-decoration: underline; }
+
+/* Mobile: full-width card */
+@media (max-width: 639px) {
+  .hero-latest { margin-top: 6px; }
+}
+
+/* Desktop: right column in hero, narrower */
+@media (min-width: 640px) {
+  .hero-latest { max-width: 260px; justify-self: end; }
+  .latest-body strong { font-size: 1.05rem; }
+  .latest-cta { padding: 9px 14px; font-size: 0.82rem; }
+}
