@@ -1243,3 +1243,37 @@ html, body {
 /* Social buttons compact row */
 .social-strip-inner { flex-wrap: wrap; }
 .social-btn { padding: 8px 12px; font-size: .8rem; }
+
+/* ===== Hero inline links (right under tagline) ===== */
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px 0;
+}
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #101017;
+  border: 1px solid var(--border);
+  color: #e6e6f0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.78rem;
+  line-height: 1;
+  transition: border-color .2s, background .2s, color .2s, transform .15s;
+}
+.hero-link svg { flex-shrink: 0; }
+.hero-link:hover {
+  border-color: var(--border-strong);
+  background: var(--brand-soft);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.hero-link:active { transform: scale(0.97); }
+
+/* Remove old social-strip padding if hidden */
+.social-strip { display: none; }
