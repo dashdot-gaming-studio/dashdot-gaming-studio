@@ -1734,3 +1734,58 @@ html, body {
     gap: 28px !important;
   }
 }
+
+/* ===== Latest Game: heading spans full width above card + info ===== */
+.latest-showcase {
+  display: grid !important;
+  grid-template-columns: minmax(132px, 40%) minmax(0, 1fr) !important;
+  grid-template-rows: auto 1fr !important;
+  gap: 10px 14px !important;
+  align-items: start !important;
+  width: 100% !important;
+  margin-top: 8px;
+}
+
+.latest-heading {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  margin: 0 0 2px !important;
+  letter-spacing: 0.14em !important;
+  text-align: left;
+}
+
+.hero-latest {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+.latest-info {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  border: 1px solid var(--border-strong) !important;
+}
+
+/* Same border on latest card */
+.latest-card {
+  border: 1px solid var(--border-strong) !important;
+}
+
+/* Safety: hide Details if any leftover */
+.latest-more { display: none !important; }
+
+@media (min-width: 640px) {
+  .latest-showcase {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) !important;
+    gap: 14px 22px !important;
+  }
+}
+
+@media (min-width: 860px) {
+  .latest-showcase {
+    grid-template-columns: 300px minmax(0, 1fr) !important;
+    gap: 14px 28px !important;
+  }
+}
