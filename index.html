@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DashDot Games (DDG / DG) — EPGG | Free Browser Games</title>
-<meta name="description" content="DashDot Games (DDG / DG) is an Embedder of PlayGama Games (EPGG). Play 20+ free browser games instantly — no downloads, no installs." />
-<meta name="keywords" content="DashDot, DashDot Games, DDG, DG, EPGG, EPG, Embedder of PlayGama Games, free browser games" />
+<title>DashDot Games — Play Free Browser Games</title>
+<meta name="description" content="DashDot Games — play free browser games instantly. No downloads, no signups." />
+<meta name="keywords" content="DashDot Games, free browser games, HTML5 games, play online games" />
 <meta name="theme-color" content="#000000" />
 <meta name="google-site-verification" content="X9ByAqkD1qNX551U3nsONTU22JgMQmZsSI3ajeLsm1s" />
 <link rel="canonical" href="https://dashdot.ownowl.app/" />
 <meta property="og:site_name" content="DashDot Games" />
-<meta property="og:title" content="DashDot Games (DDG / DG) — EPGG | Free Browser Games" />
-<meta property="og:description" content="Play 22+ free browser games instantly on DashDot Games. No downloads, no installs." />
+<meta property="og:title" content="DashDot Games — Play Free Browser Games" />
+<meta property="og:description" content="Play free browser games instantly on DashDot Games. No downloads, no signups." />
 <meta property="og:url" content="https://dashdot.ownowl.app/" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="DashDot Games (DDG / DG) — EPGG | Free Browser Games" />
-<meta name="twitter:description" content="Play 22+ free browser games instantly on DashDot Games." />
+<meta name="twitter:title" content="DashDot Games — Play Free Browser Games" />
+<meta name="twitter:description" content="Play free browser games instantly on DashDot Games." />
 <meta name="twitter:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.json" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -26,43 +26,39 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20261224b" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261224e" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "DashDot Games",
-  "alternateName": ["DashDot", "DashDot Games", "DDG", "DG", "EPGG", "EPG"],
   "url": "https://dashdot.ownowl.app/",
   "publisher": {
     "@type": "Organization",
     "name": "DashDot Games",
-    "alternateName": ["DashDot", "DashDot Games", "DDG", "DG", "EPGG", "EPG"],
     "url": "https://dashdot.ownowl.app/",
     "email": "dashdot.gaming.studio@gmail.com",
-    "logo": "https://dashdot.ownowl.app/apple-touch-icon.png",
-    "sameAs": ["https://github.com/dashdot-gaming-studio", "https://www.youtube.com/@DashDotGames", "https://bio.site/DashDot_"]
+    "logo": "https://dashdot.ownowl.app/apple-touch-icon.png"
   }
 }
 </script>
 </head>
 <body>
 <a class="skip-link" href="#games">Skip to games</a>
+
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="DashDot Games Home">
       <span class="brand-name">DashDot</span>
       <span class="brand-sub">Games</span>
     </a>
-
     <div class="header-search">
       <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
         <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
       </svg>
-      <input id="gameSearch" type="search" placeholder="Search" autocomplete="off" aria-label="Search games" />
+      <input id="gameSearch" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games" />
     </div>
-
     <div class="header-actions">
       <button id="menuToggle" class="menu-btn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </div>
@@ -72,92 +68,62 @@
 <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
 <nav id="mobileDrawer" class="drawer" aria-label="Mobile navigation">
   <div class="drawer-head">
-    <span class="brand-name">DashDot</span>
+    <span class="brand-name"><span style="color:#9b7bfa;">DashDot</span> <span style="color:#ffffff;">Games</span></span>
     <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">✕</button>
   </div>
   <div class="drawer-links">
-    <a href="#games" data-close-drawer>All Games</a>
+    <a href="#games" data-close-drawer>Games</a>
     <a href="/blog.html" data-close-drawer>Blog</a>
-    <a href="#about" data-close-drawer>About DashDot</a>
-    <a href="/terms.html" data-close-drawer>Terms of Service</a>
+    <a href="/terms.html" data-close-drawer>Terms</a>
     <a href="/disclaimer.html" data-close-drawer>Disclaimer</a>
-  </div>
-  <div class="drawer-meta">
-    <span>DDG</span>
-    <span class="dot-sep">•</span>
-    <span>Free Browser Games</span>
+    <a href="mailto:dashdot.gaming.studio@gmail.com" data-close-drawer>Contact</a>
   </div>
 </nav>
 
 <main>
-    <section class="hero">
-    <div class="hero-copy">
-      <h1>DashDot Games.<br><span class="grad-text">Zero fuss.</span></h1>
-      <div class="hero-tagline">
-        <strong>DDG · DG — Free browser games</strong>
-        <span>EPGG — Embedder of PlayGama Games. Pick a game. Play instantly.</span>
-      </div>
-      <div class="hero-links" aria-label="DashDot links">
-        <a class="hero-link" href="https://github.com/dashdot-gaming-studio/dashdot-gaming-studio" target="_blank" rel="noopener noreferrer" aria-label="DashDot on GitHub">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a class="hero-link" href="https://www.google.com/search?q=site%3Adashdot.ownowl.app" target="_blank" rel="noopener noreferrer" aria-label="Search DashDot on Google">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.27-2.09 3.57-5.17 3.57-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.08 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.98 3.11C6.22 6.88 8.87 4.77 12 4.77z"/></svg>
-          <span>Google</span>
-        </a>
-        <a class="hero-link" href="https://www.youtube.com/@DashDotGames" target="_blank" rel="noopener noreferrer" aria-label="DashDot on YouTube">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#FF0000" d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31.6 31.6 0 0 0 .5 12 31.6 31.6 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 23.5 12 31.6 31.6 0 0 0 23 7.5z"/><path fill="#FFFFFF" d="M10 15V9l5 3z"/></svg>
-          <span>YouTube</span>
-        </a>
-        <a class="hero-link" href="https://bio.site/DashDot_" target="_blank" rel="noopener noreferrer" aria-label="DashDot on BioSite">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="#0b0b10"/></svg>
-          <span>BioSite</span>
-        </a>
-      </div>
+  <section class="hero-ddg">
+    <div class="hero-grid">
+      <h1 class="hero-title">
+        <span class="hero-line">Good games.</span>
+        <span class="hero-line hero-line-2">Zero fuss.</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="kbd">Free browser games</span>
+        <span class="hero-desc">No downloads. No signups. Just pick a game and play.</span>
+      </p>
+    </div>
+    <div class="hero-links-row">
+      <a class="dl-link" href="https://github.com/dashdot-gaming-studio/dashdot-gaming-studio" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="dl-link" href="https://www.google.com/search?q=site%3Adashdot.ownowl.app" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.27-2.09 3.57-5.17 3.57-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.08 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.98 3.11C6.22 6.88 8.87 4.77 12 4.77z"/></svg>
+        <span>Google</span>
+      </a>
+      <a class="dl-link" href="https://www.youtube.com/@DashDotGames" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#FF0000" d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31.6 31.6 0 0 0 .5 12 31.6 31.6 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 23.5 12 31.6 31.6 0 0 0 23 7.5z"/><path fill="#FFFFFF" d="M10 15V9l5 3z"/></svg>
+        <span>YouTube</span>
+      </a>
+      <a class="dl-link" href="https://bio.site/DashDot_" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="#050507"/></svg>
+        <span>BioSite</span>
+      </a>
     </div>
   </section>
 
   <section id="games" class="section games-section">
-    <div class="section-head collection-head">
-      <div>
-        <span class="section-kicker">THE COLLECTION</span>
-        <h2>Find your next game</h2>
-        <p class="collection-lead">22+ free browser games — instant play, no downloads.</p>
-      </div>
+    <div class="section-bar">
+      <span class="section-code">Explore games</span>
     </div>
-
     <div class="filter-row" id="gameFilterRow" role="tablist" aria-label="Game categories"></div>
 
-    <div class="app-store-list" id="gamesCatalog"></div>
+    <div class="ddg-grid" id="gamesCatalog"></div>
 
     <div id="gamesEmpty" class="empty-state" hidden>
-      <h3>No games found</h3>
-      <p>Try another game name or category filter.</p>
-      <button class="btn-primary" id="gamesReset" type="button">Show all games</button>
-    </div>
-
-    <!-- STATIC_GAMES_DIRECTORY_START -->
-    <section class="section static-directory-section">
-      <details>
-        <summary class="section-kicker" style="cursor:pointer">ALL GAMES DIRECTORY</summary>
-        <div class="directory-links" id="directoryLinks" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
-      </details>
-    </section>
-    <!-- STATIC_GAMES_DIRECTORY_END -->
-  </section>
-
-  <section id="about" class="section about-section">
-    <div class="about-card">
-      <div>
-        <span class="section-kicker">ABOUT DASHDOT</span>
-        <h2>A small studio making <span class="grad-text">playful things.</span></h2>
-      </div>
-      <div class="about-copy">
-        <p>DashDot Games (DDG / DG) is an Embedder of PlayGama Games (EPGG). — racing, puzzle, action, sports and more. Play free right in your browser.</p>
-        <p>Catalog: 20+ curated browser games across racing, puzzle, action, sports and more.</p>
-        <a class="mail-link" href="mailto:dashdot.gaming.studio@gmail.com">dashdot.gaming.studio@gmail.com</a>
-      </div>
+      <h3>No matches</h3>
+      <p>Try a different search or category.</p>
+      <button class="btn-primary" id="gamesReset" type="button">Reset filters</button>
     </div>
   </section>
 </main>
@@ -176,7 +142,7 @@
       </div>
     </div>
     <div class="store-player-stage" id="embedWrap">
-      <iframe id="gameFrame" src="about:blank" title="DashDot Embedded Game" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen loading="eager"></iframe>
+      <iframe id="gameFrame" src="about:blank" title="DashDot Games Embedded" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen loading="eager"></iframe>
     </div>
   </div>
 </div>
@@ -184,21 +150,24 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <span class="brand-name">DashDot</span>
-      <span class="footer-sub">DDG · DG · EPGG</span>
+      <span class="brand-name">DashDot Games</span>
     </div>
     <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/blog.html">Blog</a>
+      <a href="https://github.com/dashdot-gaming-studio/dashdot-gaming-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.youtube.com/@DashDotGames" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://bio.site/DashDot_" target="_blank" rel="noopener noreferrer">BioSite</a>
+      <a href="https://www.google.com/search?q=site%3Adashdot.ownowl.app" target="_blank" rel="noopener noreferrer">Google</a>
       <a href="/terms.html">Terms</a>
       <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/blog.html">Blog</a>
+      <a href="mailto:dashdot.gaming.studio@gmail.com">Contact</a>
     </div>
-    <p class="copyright">© 2026. DashDot Games (DDG / DG).</p>
+    <p class="copyright">© 2026. DashDot Games.</p>
   </div>
 </footer>
 
-<script src="/assets/js/games-data.js?v=20261224b"></script>
-<script src="/assets/js/games.js?v=20261224b"></script>
-<script src="/assets/js/app.js?v=20261224b"></script>
+<script src="/assets/js/games-data.js?v=20261224e"></script>
+<script src="/assets/js/games.js?v=20261224e"></script>
+<script src="/assets/js/app.js?v=20261224e"></script>
 </body>
 </html>

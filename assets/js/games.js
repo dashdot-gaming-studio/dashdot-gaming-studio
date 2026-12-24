@@ -177,26 +177,36 @@
 
   function render() {
     const q = query.trim().toLowerCase();
-    const filtered = allGames.filter(g => {
+    const scored = allGames.map(g => {
       const matchCat = activeCategory === "all" || g.category.toLowerCase() === activeCategory.toLowerCase();
       const hay = `${g.title} ${g.category} ${g.meta} ${g.description} ${g.tags}`.toLowerCase();
-      return matchCat && (!q || hay.includes(q));
-    });
+      const titleHit = q && g.title.toLowerCase().includes(q);
+      const catHit = q && g.category.toLowerCase().includes(q);
+      const hayHit = q && hay.includes(q);
+      const match = matchCat && (!q || hayHit);
+      const score = (titleHit ? 3 : 0) + (catHit ? 2 : 0) + (hayHit ? 1 : 0);
+      return { g, match, score, isMatch: !!q && match };
+    }).filter(x => x.match);
 
-    if (emptyEl) emptyEl.hidden = filtered.length !== 0;
+    scored.sort((a, b) => b.score - a.score);
 
-    catalogEl.innerHTML = filtered.map(g => `
-      <article class="store-app game-item" data-id="${escapeHtml(g.id)}">
+    if (emptyEl) emptyEl.hidden = scored.length !== 0;
+
+    catalogEl.innerHTML = scored.map(({ g, isMatch }) => `
+      <article class="game-split${isMatch ? ' is-match' : ''}" data-id="${escapeHtml(g.id)}">
         <div class="app-icon" aria-hidden="true">
-          ${g.thumb ? `<img src="${escapeHtml(g.thumb)}" alt="${escapeHtml(g.title)} icon" loading="lazy" width="68" height="68">` : iconSvg(g.icon)}
+          ${g.thumb ? `<img src="${escapeHtml(g.thumb)}" alt="${escapeHtml(g.title)} icon" loading="lazy" width="160" height="160">` : iconSvg(g.icon)}
         </div>
         <div class="app-info">
           <div class="app-top">
             <h3><a href="games/${escapeHtml(g.id)}.html">${escapeHtml(g.title)}</a></h3>
-            <button class="play-pill" type="button" data-play="${escapeHtml(g.id)}" aria-label="Play ${escapeHtml(g.title)}">Play</button>
           </div>
           <span class="app-genre">${escapeHtml(g.meta)}</span>
           <p>${escapeHtml(g.description)}</p>
+          <div class="card-foot">
+            <button class="try-btn" type="button" data-play="${escapeHtml(g.id)}" aria-label="Try ${escapeHtml(g.title)}">Try it</button>
+            <span class="meta-tag">${escapeHtml(g.category)} · 2D</span>
+          </div>
         </div>
       </article>
     `).join("");

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>How We Built a Browser Game Portal That Loads in Under 2 Seconds | DDG</title>
-<meta name="description" content="Behind-the-scenes look at how DDG builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
+<title>How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot Games</title>
+<meta name="description" content="Behind-the-scenes look at how DashDot Games builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
 <meta name="keywords" content="fast browser games, how we built dashdot, web performance games, lightweight game portal, instant play ux" />
 <meta name="theme-color" content="#000000" />
 <meta name="google-site-verification" content="X9ByAqkD1qNX551U3nsONTU22JgMQmZsSI3ajeLsm1s" />
 <link rel="canonical" href="https://dashdot.ownowl.app/blog/browser-game-under-2-seconds.html" />
-<meta property="og:site_name" content="DDG" />
-<meta property="og:title" content="How We Built a Browser Game Portal That Loads in Under 2 Seconds | DDG" />
-<meta property="og:description" content="Behind-the-scenes look at how DDG builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
+<meta property="og:site_name" content="DashDot Games" />
+<meta property="og:title" content="How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot Games" />
+<meta property="og:description" content="Behind-the-scenes look at how DashDot Games builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
 <meta property="og:url" content="https://dashdot.ownowl.app/blog/browser-game-under-2-seconds.html" />
 <meta property="og:type" content="article" />
 <meta property="og:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="How We Built a Browser Game Portal That Loads in Under 2 Seconds | DDG" />
-<meta name="twitter:description" content="Behind-the-scenes look at how DDG builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
+<meta name="twitter:title" content="How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot Games" />
+<meta name="twitter:description" content="Behind-the-scenes look at how DashDot Games builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX." />
 <meta name="twitter:image" content="https://dashdot.ownowl.app/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.json" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -32,17 +32,17 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "How We Built a Browser Game Portal That Loads in Under 2 Seconds | DDG",
-  "description": "Behind-the-scenes look at how DDG builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX.",
+  "headline": "How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot Games",
+  "description": "Behind-the-scenes look at how DashDot Games builds a fast browser game portal: lightweight HTML, caching, lazy iframes and zero-install UX.",
   "datePublished": "2026-12-21",
   "dateModified": "2026-12-21",
   "author": {
     "@type": "Organization",
-    "name": "DDG"
+    "name": "DashDot Games"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "DDG",
+    "name": "DashDot Games",
     "url": "https://dashdot.ownowl.app/",
     "logo": {
       "@type": "ImageObject",
@@ -58,7 +58,7 @@
 <a class="skip-link" href="#article">Skip to article</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="/" aria-label="DDG Home"><span class="brand-name">DDG</span><span class="brand-sub">Blog · EPGG</span></a>
+<a class="brand" href="/" aria-label="DashDot Games Home"><span class="brand-name">DashDot</span><span class="brand-sub">Games</span></a>
 <div class="header-actions">
 <a class="pill-link" href="/">Home</a>
 <a class="pill-link" href="/#games">Games</a>
@@ -78,43 +78,54 @@
 <article>
 <header class="pg-article-head">
 <span class="pg-kicker">BEHIND THE SCENES</span>
-<h1 class="pg-title">How We Built a Browser Game Portal That Loads in Under 2 Seconds | DDG</h1>
+<h1 class="pg-title">How We Built a Browser Game Portal That Loads in Under 2 Seconds | DashDot Games</h1>
 <div class="pg-meta-pills">
 <span class="pg-pill">Published 21 December 2026</span>
 <span class="pg-pill">4 min read</span>
 </div>
-<p class="pg-byline">by DDG</p>
+<p class="pg-byline">by DashDot Games</p>
 </header>
 <div class="pg-body">
-<p>Speed matters for browser games. If a portal takes too long to load, players leave before the first game starts. DDG is built around a simple rule: make it load and play fast.</p>
+<p>Speed matters for browser games. If a portal takes too long to load, players leave before the first game starts. DashDot Games is built around a simple rule: make it load and play fast.</p>
 <h2>1. Keep pages lightweight</h2>
 <p>The site uses clean HTML, a single CSS file and small JavaScript bundles. No heavy frameworks or unnecessary libraries are loaded on first visit.</p>
 <h2>2. Lazy-load embedded games</h2>
 <p>Games are embedded in iframes only when the player chooses Play. The catalog page stays light, and game assets load on demand.</p>
 <h2>3. Use fast static hosting</h2>
-<p>DDG is hosted on GitHub Pages, which serves static files quickly and reliably over HTTPS with a global CDN.</p>
+<p>DashDot Games is hosted on GitHub Pages, which serves static files quickly and reliably over HTTPS with a global CDN.</p>
 <h2>4. Cache-bust with versions</h2>
 <p>Styles and scripts include a version query string so browsers can cache them safely while still getting fresh updates after a deploy.</p>
 <h2>5. Zero-install UX</h2>
 <p>No sign-up, no downloads, no install prompts. The player only needs to pick a game and tap Play.</p>
 <h2>6. Measure and improve</h2>
 <p>Core Web Vitals and Search Console reports guide ongoing improvements to layout stability and load time.</p>
-<div class="pg-note">See the result for yourself — open <a href="/#games">DDG Games</a> and try a game.</div>
+<div class="pg-note">See the result for yourself — open <a href="/#games">DashDot Games</a> and try a game.</div>
 </div>
 </article>
 </main>
-<section class="social-strip" aria-label="DDG links">
+<section class="social-strip" aria-label="DashDot Games links">
 <div class="social-strip-inner">
 <a class="social-btn" href="/blog.html">← All articles</a>
 <a class="social-btn" href="/#games">Play games</a>
 </div>
 </section>
 <footer class="site-footer">
-<div class="footer-inner">
-<div class="footer-brand"><span class="brand-name">DDG</span><span class="footer-sub">DashDot Games · DDG · DG · EPGG</span></div>
-<div class="footer-links"><a href="/">Home</a><a href="/#games">Games</a><a href="/blog.html">Blog</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a></div>
-<p class="copyright">© 2026. DashDot Games (DDG / DG).</p>
-</div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">DashDot Games</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/dashdot-gaming-studio/dashdot-gaming-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.youtube.com/@DashDotGames" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://bio.site/DashDot_" target="_blank" rel="noopener noreferrer">BioSite</a>
+      <a href="https://www.google.com/search?q=site%3Adashdot.ownowl.app" target="_blank" rel="noopener noreferrer">Google</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/blog.html">Blog</a>
+      <a href="mailto:dashdot.gaming.studio@gmail.com">Contact</a>
+    </div>
+    <p class="copyright">© 2026. DashDot Games.</p>
+  </div>
 </footer>
 </body>
 </html>
